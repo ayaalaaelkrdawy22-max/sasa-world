@@ -1,0 +1,142 @@
+/* Games */
+(function(){
+const {$,IMG,store,sfx,say,cheer,shell,setView,setLeave}=CORE;
+const R=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+const NUMW=['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة'];
+const chips=(list,cur,id)=>`<div class="chips" id="${id}">${list.map(([v,t])=>`<button class="chip${v===cur?' on':''}" data-v="${v}">${t}</button>`).join('')}</div>`;
+const wireChips=(id,fn)=>document.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{sfx.tap();fn(b.dataset.v);});
+const G={};
+
+/* ---------- memory ---------- */
+G.memory=function(level){
+  setView('game');level=+(level||store.get('mem',3));store.set('mem',level);
+  const faces=shuffle([`<img src="${IMG('sasa_a')}">`,`<img src="${IMG('sasa_b')}">`,`<img src="${IMG('sasa_c')}">`,`<img src="${IMG('didi_a')}">`,`<img src="${IMG('didi_b')}">`,`<img src="${IMG('didi_c')}">`,'🎈','🍎','⭐','🌻','🐟','🚀']).slice(0,level);
+  const deck=shuffle([...faces,...faces].map((f,i)=>({f,id:faces.indexOf(f)})));
+  const cols=level<=3?3:level<=6?4:4;
+  const m=shell('لعبة الذاكرة',`<div class="panel">${chips([['3','سهلة'],['6','متوسطة'],['8','صعبة']],String(level),'lv')}<div class="prompt">اقلب كارتين... ودوّر على الصور اللي شبه بعض!</div><div class="mem" id="mem" style="grid-template-columns:repeat(${level===3?6:level===6?6:8},minmax(0,1fr));max-width:${level===3?'900px':'1200px'}">${deck.map((c,i)=>`<div class="card" data-i="${i}"><div class="bk">؟</div><div class="fr">${c.f}</div></div>`).join('')}</div></div>`);
+  wireChips('lv',v=>G.memory(v));
+  say('لعبة الذاكرة! اقلب كارتين ودوّر على الصور اللي شبه بعض');
+  let open=[],lock=false,pairs=0;
+  m.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(lock||el.classList.contains('open')||el.classList.contains('done'))return;
+    sfx.flip();el.classList.add('open');open.push(el);
+    if(open.length===2){lock=true;const[a,b]=open;
+      if(deck[a.dataset.i].id===deck[b.dataset.i].id){setTimeout(()=>{a.classList.add('done');b.classList.add('done');sfx.ok();open=[];lock=false;pairs++;if(pairs===level)setTimeout(()=>{cheer('كسبت! ذاكرتك حديد!',1);setTimeout(()=>G.memory(level),2800);},400);},350);}
+      else setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];lock=false;},900);
+    }
+  });
+};
+
+/* ---------- counting ---------- */
+G.count=function(max){
+  setView('game');max=+(max||store.get('cnt',5));store.set('cnt',max);
+  const items=['🍎','🎈','⭐','🐟','🌸','🚗','🍌','🐥'];
+  const it=items[R(items.length)],n=1+R(max);
+  const m=shell('نعدّ سوا',`<div class="panel">${chips([['5','لحد ٥'],['10','لحد ١٠']],String(max),'lv')}<div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span id="pr">دوس على كل واحدة وعدّ معايا!</span></div><div class="play" id="play"></div><div class="nums" id="nums"></div></div>`);
+  wireChips('lv',v=>G.count(v));
+  const play=$('#play');const pos=[];
+  for(let i=0;i<n;i++){let x,y,t=0;do{x=10+R(80);y=15+R(70);t++;}while(t<60&&pos.some(p=>Math.abs(p[0]-x)<13&&Math.abs(p[1]-y)<20));pos.push([x,y]);}
+  play.innerHTML=pos.map(([x,y],i)=>`<div class="item" style="left:${x}%;top:${y}%">${it}</div>`).join('');
+  let c=0;
+  play.querySelectorAll('.item').forEach(el=>el.onclick=()=>{if(el.classList.contains('done'))return;el.classList.add('done');c++;el.insertAdjacentHTML('beforeend',`<span class="n">${AR[c]}</span>`);sfx.tap();say(NUMW[c]);if(c===n)ask();});
+  say('دوس على كل واحدة وعدّ معايا');
+  function ask(){
+    const opts=shuffle([n,...shuffle([...Array(max+1).keys()].slice(1).filter(v=>v!==n)).slice(0,2)]);
+    $('#pr').textContent='كام واحدة؟';setTimeout(()=>say('كام واحدة؟'),700);
+    $('#nums').innerHTML=opts.map(v=>`<button data-v="${v}">${AR[v]}</button>`).join('');
+    $('#nums').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.v===n){cheer(NUMW[n]+'! برافو!');setTimeout(()=>G.count(max),1900);}else{sfx.no();say('لأ، عدّ تاني');b.style.opacity='.3';}});
+  }
+};
+
+/* ---------- colours ---------- */
+const COLS=[['#E8453C','الأحمر'],['#2F7BE0','الأزرق'],['#3DBB6C','الأخضر'],['#FFC928','الأصفر'],['#FF6FA8','البمبي'],['#FF8A1F','البرتقاني'],['#9B6BFF','البنفسجي'],['#8a5a3c','البني']];
+const balloonSVG=(c,w=110)=>`<svg viewBox="0 0 120 220" width="${w}"><path d="M60 140 q-10 30 6 50 q10 20 -4 30" stroke="#555" stroke-width="3" fill="none"/><ellipse cx="60" cy="70" rx="52" ry="62" fill="${c}"/><ellipse cx="40" cy="45" rx="12" ry="20" fill="#fff" opacity=".45" transform="rotate(-25 40 45)"/><path d="M52 131 h16 l-8 -10Z" fill="${c}"/></svg>`;
+G.colors=function(){
+  setView('game');
+  const pick=shuffle(COLS).slice(0,4),t=pick[R(4)];
+  const m=shell('الألوان',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>دوس على اللون <b style="color:${t[0]}">${t[1]}</b></span></div><div class="play" style="display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap">${pick.map((c,i)=>`<button class="bob" data-i="${i}" style="background:none;animation-delay:${i*.3}s">${balloonSVG(c[0],Math.min(150,window.innerWidth/6))}</button>`).join('')}</div></div>`);
+  say('دوس على اللون '+t[1]);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const c=pick[+b.dataset.i];if(c===t){sfx.pop();b.style.visibility='hidden';cheer('ده '+t[1]+'! برافو!');setTimeout(G.colors,1800);}else{sfx.no();say('ده '+c[1]+'، دوّر على '+t[1]);}});
+};
+
+/* ---------- letters ---------- */
+const LET=[['أ','أرنب','🐰'],['ب','بطة','🦆'],['ت','تفاحة','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐫'],['ح','حصان','🐴'],['خ','خروف','🐑'],['د','دب','🐻'],['ذ','ذرة','🌽'],['ر','رز','🍚'],['ز','زرافة','🦒'],['س','سمكة','🐟'],['ش','شمس','☀️'],['ص','صاروخ','🚀'],['ض','ضفدع','🐸'],['ط','طيارة','✈️'],['ظ','ظرف','✉️'],['ع','عصفور','🐦'],['غ','غيمة','☁️'],['ف','فيل','🐘'],['ق','قطة','🐱'],['ك','كلب','🐶'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نحلة','🐝'],['ه','هدية','🎁'],['و','وردة','🌹'],['ي','يد','✋']];
+const LNAME={'أ':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء'};
+const LC=['#E8453C','#2F7BE0','#3DBB6C','#FF8A1F','#9B6BFF','#FF6FA8','#1aa3b8'];
+G.letters=function(mode){
+  setView('game');mode=mode||'learn';
+  const m=shell('الحروف',`<div class="panel">${chips([['learn','نتعلّم'],['quiz','نلعب']],mode,'md')}<div id="lz"></div></div>`);
+  wireChips('md',v=>G.letters(v));
+  const box=$('#lz');
+  if(mode==='learn'){
+    box.innerHTML=`<div class="letters">${LET.map((l,i)=>`<button data-i="${i}" style="background:${LC[i%LC.length]}">${l[0]}</button>`).join('')}</div>`;
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=LET[+b.dataset.i];sfx.tap();
+      const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="box"><div class="L">${l[0]}</div><div class="E">${l[2]}</div><div class="W">${l[0]} ... ${l[1]}</div></div>`;document.body.appendChild(d);d.onclick=()=>d.remove();
+      say(LNAME[l[0]]+'... '+l[1]);CORE.addStar(0);});
+    say('دوس على أي حرف واسمعه');
+  }else{
+    const pick=shuffle(LET).slice(0,4),t=pick[R(4)];
+    box.innerHTML=`<div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>فين حرف <b>${LNAME[t[0]]}</b>؟ زي ${t[1]} ${t[2]}</span></div><div class="letters" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:700px;margin:auto">${pick.map((l,i)=>`<button data-i="${i}" style="background:${LC[i]};font-size:72px">${l[0]}</button>`).join('')}</div>`;
+    say('فين حرف '+LNAME[t[0]]+'؟ زي '+t[1]);
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=pick[+b.dataset.i];if(l===t){cheer('صح! ده حرف '+LNAME[t[0]]);setTimeout(()=>G.letters('quiz'),1900);}else{sfx.no();say('ده حرف '+LNAME[l[0]]);b.style.opacity='.35';}});
+  }
+};
+
+/* ---------- shapes ---------- */
+const SH=[['circle','الدايرة','<circle cx="50" cy="50" r="42"/>'],['square','المربع','<rect x="10" y="10" width="80" height="80" rx="6"/>'],['tri','المثلث','<path d="M50 8 L94 90 H6Z"/>'],['star','النجمة','<path d="M50 6 l12 28 30 3 -23 20 7 30 -26 -16 -26 16 7 -30 -23 -20 30 -3Z"/>'],['heart','القلب','<path d="M50 88 C10 60 4 34 22 20 C36 10 48 18 50 30 C52 18 64 10 78 20 C96 34 90 60 50 88Z"/>'],['rect','المستطيل','<rect x="4" y="26" width="92" height="48" rx="6"/>']];
+G.shapes=function(){
+  setView('game');
+  const pick=shuffle(SH).slice(0,4),t=pick[R(4)];
+  const cs=shuffle(COLS).slice(0,4);
+  const m=shell('الأشكال',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>دوس على <b>${t[1]}</b></span></div><div class="play" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;padding:20px">${pick.map((s,i)=>`<button data-i="${i}" class="bob" style="background:none;width:85%;animation-delay:${i*.25}s"><svg viewBox="0 0 100 100" fill="${cs[i][0]}" style="width:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))">${s[2]}</svg></button>`).join('')}</div></div>`);
+  say('دوس على '+t[1]);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const s=pick[+b.dataset.i];if(s===t){cheer('ده '+t[1]+'! شاطر!');setTimeout(G.shapes,1900);}else{sfx.no();say('ده '+s[1]+'، دوّر على '+t[1]);}});
+};
+
+/* ---------- balloon pop ---------- */
+G.pop=function(){
+  setView('game');
+  const m=shell('فرقع البلالين',`<div class="panel"><div class="prompt"><img src="${IMG('didi_c')}" alt=""><span>فرقعت: <b id="sc">٠</b> بالونة</span></div><div class="play" id="sky" style="height:min(66vh,600px)"></div></div>`);
+  say('يلا نفرقع البلالين!');
+  const sky=$('#sky');let score=0,alive=true,last=0,bs=[];
+  function add(){const c=COLS[R(COLS.length)];const el=document.createElement('div');el.className='balloon';const w=Math.max(70,Math.min(120,sky.clientWidth/8));el.innerHTML=balloonSVG(c[0],w);const b={el,x:5+R(85),y:sky.clientHeight+20,v:.6+Math.random()*.9,dx:Math.random()*2*Math.PI};el.style.left=b.x+'%';sky.appendChild(el);bs.push(b);
+    el.addEventListener('pointerdown',()=>{if(b.dead)return;b.dead=1;sfx.pop();el.style.transition='transform .15s,opacity .15s';el.style.transform+=' scale(1.4)';el.style.opacity='0';setTimeout(()=>el.remove(),160);score++;$('#sc').textContent=String(score).replace(/\d/g,d=>AR[d]);if(score%10===0)cheer(score+' بالونة! جامد!');});}
+  function loop(t){if(!alive)return;if(t-last>900){add();last=t;}bs.forEach(b=>{if(b.dead)return;b.y-=b.v*2.2;b.dx+=.03;b.el.style.transform=`translate(${Math.sin(b.dx)*12}px,${b.y}px)`;if(b.y<-260){b.dead=1;b.el.remove();}});bs=bs.filter(b=>!b.dead);requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  setLeave(()=>{alive=false;});
+};
+
+/* ---------- puzzle ---------- */
+G.puzzle=function(size,pic){
+  setView('game');size=+(size||store.get('pz',2));store.set('pz',size);pic=pic||store.get('pzp','sasa_sheet');store.set('pzp',pic);
+  const N=size*size;let order;do{order=shuffle([...Array(N).keys()]);}while(order.every((v,i)=>v===i));
+  const m=shell('البازل',`<div class="panel">${chips([['2','٤ قطع'],['3','٩ قطع'],['4','١٦ قطعة']],String(size),'lv')}${chips([['sasa_sheet','صاصا'],['didi_sheet','ديدي']],pic,'pc')}<div class="prompt">دوس على قطعتين عشان تبدّلهم، ورجّع الصورة زي ما كانت!</div><div class="puz" id="pz" style="grid-template-columns:repeat(${size},minmax(0,1fr))"></div></div>`);
+  wireChips('lv',v=>G.puzzle(v,pic));wireChips('pc',v=>G.puzzle(size,v));
+  say('رجّع الصورة زي ما كانت');
+  const pz=$('#pz');let sel=null;
+  const draw=()=>{pz.innerHTML=order.map((v,i)=>{const x=v%size,y=Math.floor(v/size);return `<div data-i="${i}" style="background-image:url(img/${pic}.jpg);background-size:${size*100}% ${size*100}%;background-position:${size>1?x*100/(size-1):0}% ${size>1?y*100/(size-1):0}%"></div>`;}).join('');
+    pz.querySelectorAll('div').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(sel===null){sel=i;d.classList.add('sel');sfx.tap();}else{[order[sel],order[i]]=[order[i],order[sel]];sel=null;sfx.flip();draw();if(order.every((v,k)=>v===k)){cheer('رجّعت الصورة! برافو!',1);setTimeout(()=>G.puzzle(size,pic),2800);}}});};
+  draw();
+};
+
+/* ---------- colouring ---------- */
+const PICS=[
+ ['البيت','<rect class="r" x="200" y="300" width="400" height="300" fill="#fff"/><path class="r" d="M160 310 L400 120 L640 310Z" fill="#fff"/><rect class="r" x="350" y="440" width="100" height="160" rx="10" fill="#fff"/><rect class="r" x="240" y="360" width="80" height="80" fill="#fff"/><rect class="r" x="480" y="360" width="80" height="80" fill="#fff"/><circle class="r" cx="680" cy="110" r="60" fill="#fff"/><rect class="r" x="0" y="600" width="800" height="100" fill="#fff"/>'],
+ ['الوردة','<path class="r" d="M395 380 h10 v300 h-10Z" fill="#fff"/><path class="r" d="M400 560 Q300 480 260 540 Q320 600 400 560Z" fill="#fff"/><path class="r" d="M400 500 Q500 420 540 480 Q480 540 400 500Z" fill="#fff"/>'+[0,60,120,180,240,300].map(a=>`<ellipse class="r" cx="400" cy="180" rx="60" ry="100" fill="#fff" transform="rotate(${a} 400 280)"/>`).join('')+'<circle class="r" cx="400" cy="280" r="70" fill="#fff"/>'],
+ ['السمكة','<rect class="r" x="0" y="0" width="800" height="700" fill="#fff"/><path class="r" d="M150 350 Q350 130 560 350 Q350 570 150 350Z" fill="#fff"/><path class="r" d="M550 350 L700 230 L680 350 L700 470Z" fill="#fff"/><path class="r" d="M300 220 Q360 150 420 230Z" fill="#fff"/><circle cx="240" cy="330" r="22" fill="#2a1e14"/><path class="r" d="M330 300 q30 50 0 100 q60 -50 0 -100Z" fill="#fff"/><circle class="r" cx="120" cy="200" r="24" fill="#fff"/><circle class="r" cx="90" cy="130" r="16" fill="#fff"/>'],
+ ['البلالين','<rect class="r" x="0" y="0" width="800" height="700" fill="#fff"/>'+[[220,250],[400,190],[580,260]].map(([x,y])=>`<path d="M${x} ${y+110} q-14 90 10 200" stroke="#2a1e14" stroke-width="4" fill="none"/><ellipse class="r" cx="${x}" cy="${y}" rx="90" ry="110" fill="#fff"/>`).join('')+'<path class="r" d="M0 620 Q400 560 800 620 V700 H0Z" fill="#fff"/>']
+];
+const PAL=['#E8453C','#FF8A1F','#FFC928','#3DBB6C','#5FD3F0','#2F7BE0','#9B6BFF','#FF6FA8','#8a5a3c','#2a1e14','#ffffff','#bfe9ff'];
+G.paint=function(i){
+  setView('game');i=+(i||0);let col=PAL[0];
+  const m=shell('التلوين',`<div class="panel">${chips(PICS.map((p,k)=>[String(k),p[0]]),String(i),'pk')}<div class="colorwrap"><svg viewBox="0 0 800 700" id="cv" stroke="#2a1e14" stroke-width="6" stroke-linejoin="round">${PICS[i][1]}</svg><div><div class="pal">${PAL.map((c,k)=>`<button data-c="${c}" class="${k?'':'on'}" style="background:${c}"></button>`).join('')}</div><button class="chip" id="done" style="margin-top:12px;width:100%">خلّصت! ⭐</button></div></div></div>`);
+  wireChips('pk',v=>G.paint(v));
+  say('اختار لون ودوس على الرسمة');
+  m.querySelectorAll('.pal button').forEach(b=>b.onclick=()=>{col=b.dataset.c;m.querySelectorAll('.pal button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sfx.tap();});
+  m.querySelectorAll('#cv .r').forEach(r=>r.addEventListener('click',()=>{r.setAttribute('fill',col);sfx.pop();}));
+  $('#done').onclick=()=>cheer('رسمة تحفة يا فنان!',1);
+};
+window.GAMES=G;
+})();
