@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=2;
+window.APP_VERSION=3;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -66,7 +66,8 @@ const TILES=[
  ['pop','فرقع البلالين','linear-gradient(135deg,#ff8fc0,#ff5a9e)','🎈'],
  ['puzzle','البازل','linear-gradient(135deg,#ffa25a,#ff7a1a)','🧩'],
  ['paint','التلوين','linear-gradient(135deg,#7fd36b,#3fae3a)','🖍️'],
- ['pattern','كمّل الصف','linear-gradient(135deg,#ff9ec4,#9B6BFF)','🍎🍌']
+ ['pattern','كمّل الصف','linear-gradient(135deg,#ff9ec4,#9B6BFF)','🍎🍌'],
+ ['shadow','مين ده؟','linear-gradient(135deg,#5b6b8a,#2f3a57)',`<img src="${IMG('sasa_b')}" style="filter:brightness(0) opacity(.75)">`]
 ];
 function home(){
   view='home';

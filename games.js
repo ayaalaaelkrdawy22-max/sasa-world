@@ -154,5 +154,17 @@ G.pattern=function(){
     if(o===ans){const s=$('#slot');s.textContent=ans;s.style.fontSize='54px';s.style.borderStyle='solid';s.style.borderColor='#3DBB6C';cheer('صح! كمّلت الصف!');setTimeout(G.pattern,2000);}
     else{sfx.no();say('لأ، بص على الصف تاني');b.style.opacity='.35';}});
 };
+/* ---------- shadows ---------- */
+G.shadow=function(){
+  setView('game');
+  const ALL=[['img','sasa_a','صاصا'],['img','sasa_b','صاصا البطل'],['img','didi_a','ديدي'],['img','didi_c','ديدي والبالونة'],['e','🐘','الفيل'],['e','🦒','الزرافة'],['e','🐰','الأرنب'],['e','🚗','العربية'],['e','✈️','الطيارة'],['e','🍌','الموزة'],['e','⭐','النجمة'],['e','🐟','السمكة']];
+  const pick=shuffle(ALL).slice(0,3),t=pick[R(3)];
+  const pic=(x,sh)=>x[0]==='img'?`<img src="${IMG(x[1])}" style="height:${sh?'min(36vh,260px)':'120px'};${sh?'filter:brightness(0) opacity(.8)':''}">`:`<span style="font-size:${sh?'min(26vh,190px)':'90px'};line-height:1;${sh?'filter:brightness(0) opacity(.8)':''}">${x[1]}</span>`;
+  const m=shell('مين ده؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_a')}" alt=""><span>ده ضل مين؟ دوّر على صاحبه!</span></div><div class="play" style="height:auto;min-height:280px;display:grid;place-items:center;padding:16px">${pic(t,1)}</div><div class="nums" id="so">${pick.map((x,i)=>`<button data-i="${i}" style="width:150px;height:150px;display:grid;place-items:center;overflow:hidden">${pic(x,0)}</button>`).join('')}</div></div>`);
+  say('ده ضل مين؟ دوّر على صاحبه');
+  m.querySelectorAll('#so button').forEach(b=>b.onclick=()=>{const x=pick[+b.dataset.i];
+    if(x===t){const sh=m.querySelector('.play').firstElementChild;sh.style.filter='none';sh.style.transition='filter .5s';cheer('صح! ده '+t[2]+'!');setTimeout(G.shadow,2100);}
+    else{sfx.no();say('لأ، ده '+x[2]+'. بص على الضل تاني');b.style.opacity='.35';}});
+};
 window.GAMES=G;
 })();
