@@ -166,5 +166,19 @@ G.shadow=function(){
     if(x===t){const sh=m.querySelector('.play').firstElementChild;sh.style.filter='none';sh.style.transition='filter .5s';cheer('صح! ده '+t[2]+'!');setTimeout(G.shadow,2100);}
     else{sfx.no();say('لأ، ده '+x[2]+'. بص على الضل تاني');b.style.opacity='.35';}});
 };
+/* ---------- number order ---------- */
+G.order=function(max){
+  setView('game');max=+(max||store.get('ord',5));store.set('ord',max);
+  const m=shell('رتّب الأرقام',`<div class="panel">${chips([['5','لحد ٥'],['10','لحد ١٠']],String(max),'lv')}<div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span id="pr">دوس على الأرقام بالترتيب: ١، ٢، ٣...</span></div><div class="play" id="play"></div></div>`);
+  wireChips('lv',v=>G.order(v));
+  const play=$('#play');const pos=[];
+  for(let i=1;i<=max;i++){let x,y,t=0;do{x=10+R(80);y=14+R(72);t++;}while(t<80&&pos.some(p=>Math.abs(p[0]-x)<14&&Math.abs(p[1]-y)<22));pos.push([x,y]);}
+  const C=['#E8453C','#2F7BE0','#3DBB6C','#FF8A1F','#9B6BFF','#FF6FA8','#1aa3b8','#FFC928','#8a5a3c','#E8453C'];
+  play.innerHTML=pos.map(([x,y],i)=>`<button class="item" data-n="${i+1}" style="left:${x}%;top:${y}%;width:clamp(70px,10vw,100px);height:clamp(70px,10vw,100px);border-radius:50%;background:${C[i]};color:#fff;font:400 clamp(40px,6vw,58px)/1 L;box-shadow:0 6px 0 rgba(0,0,0,.18)">${AR[i+1]}</button>`).join('');
+  let next=1;say('دوس على الأرقام بالترتيب. ابدأ بواحد');
+  play.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;
+    if(n===next){b.classList.add('done');b.style.opacity='.4';sfx.tap();say(NUMW[n]);next++;if(next>max){cheer('رتّبتهم كلهم! برافو!');setTimeout(()=>G.order(max),2000);}else $('#pr').textContent='اللي بعده: '+AR[next];}
+    else{sfx.no();say('لأ، دوّر على '+NUMW[next]);}});
+};
 window.GAMES=G;
 })();
