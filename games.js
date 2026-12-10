@@ -138,5 +138,21 @@ G.paint=function(i){
   m.querySelectorAll('#cv .r').forEach(r=>r.addEventListener('click',()=>{r.setAttribute('fill',col);sfx.pop();}));
   $('#done').onclick=()=>cheer('رسمة تحفة يا فنان!',1);
 };
+/* ---------- pattern ---------- */
+G.pattern=function(){
+  setView('game');
+  const SETS=[['🍎','🍌','🍇'],['🔴','🔵','🟡'],['⭐','🌙','☀️'],['🐶','🐱','🐰'],['🚗','✈️','🚀'],['🌸','🍀','🌻']];
+  const T=[[0,1],[0,0,1],[0,1,2],[0,1,1]];
+  const set=SETS[R(SETS.length)],tp=T[R(T.length)];
+  const len=tp.length*2+ (tp.length<3?2:1);
+  const seq=Array.from({length:len},(_,i)=>set[tp[i%tp.length]]);
+  const ans=seq[len-1];
+  const opts=shuffle([...new Set([ans,...set])]).slice(0,3);if(!opts.includes(ans))opts[0]=ans;
+  const m=shell('كمّل الصف',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>بص على الصف... إيه اللي ييجي بعد كده؟</span></div><div class="play" style="height:auto;padding:24px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center">${seq.map((e,i)=>i===len-1?`<div id="slot" style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:20px;border:5px dashed #9B6BFF;display:grid;place-items:center;font:400 54px L;color:#9B6BFF;background:#fff">؟</div>`:`<div style="font-size:clamp(46px,7vw,80px);line-height:1">${e}</div>`).join('')}</div><div class="nums" id="po">${opts.map((o,i)=>`<button data-i="${i}" style="font-size:52px;width:110px;height:110px">${o}</button>`).join('')}</div></div>`);
+  say('بص على الصف، إيه اللي ييجي بعد كده؟');
+  m.querySelectorAll('#po button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
+    if(o===ans){const s=$('#slot');s.textContent=ans;s.style.fontSize='54px';s.style.borderStyle='solid';s.style.borderColor='#3DBB6C';cheer('صح! كمّلت الصف!');setTimeout(G.pattern,2000);}
+    else{sfx.no();say('لأ، بص على الصف تاني');b.style.opacity='.35';}});
+};
 window.GAMES=G;
 })();

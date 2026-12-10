@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=1;
+window.APP_VERSION=2;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -65,7 +65,8 @@ const TILES=[
  ['shapes','الأشكال','linear-gradient(135deg,#4dd6e0,#1aa3b8)','⭐'],
  ['pop','فرقع البلالين','linear-gradient(135deg,#ff8fc0,#ff5a9e)','🎈'],
  ['puzzle','البازل','linear-gradient(135deg,#ffa25a,#ff7a1a)','🧩'],
- ['paint','التلوين','linear-gradient(135deg,#7fd36b,#3fae3a)','🖍️']
+ ['paint','التلوين','linear-gradient(135deg,#7fd36b,#3fae3a)','🖍️'],
+ ['pattern','كمّل الصف','linear-gradient(135deg,#ff9ec4,#9B6BFF)','🍎🍌']
 ];
 function home(){
   view='home';
@@ -152,13 +153,13 @@ function question(q,root){
     }));
   }
   if(q.type==='find'){
-    let k=0;const names={yellow:'دي الصفرا',green:'دي الخضرا',blue:'دي الزرقا',purple:'دي البنفسجي',red:'دي الحمرا'};
-    qt.textContent=`دوس على البالونة ${q.seq[0][1]}!`;
+    let k=0;const names={yellow:'دي الصفرا',green:'دي الخضرا',blue:'دي الزرقا',purple:'دي البنفسجي',red:'دي الحمرا'};const item=q.item||'البالونة';
+    qt.textContent=`دوس على ${item} ${q.seq[0][1]}!`;
     taps.forEach(g=>g.addEventListener('click',()=>{
       if(k>=q.seq.length)return;
       if(g.dataset.c===q.seq[k][0]){k++;g.style.opacity='.35';
-        if(k<q.seq.length){sfx.ok();qt.textContent=`صح! دلوقتي دوس على البالونة ${q.seq[k][1]}!`;say(qt.textContent);}
-        else{qt.textContent='خلّصت كل البالونات!';good(q.ok);}
+        if(k<q.seq.length){sfx.ok();qt.textContent=`صح! دلوقتي دوس على ${item} ${q.seq[k][1]}!`;say(qt.textContent);}
+        else{qt.textContent='خلّصتهم كلهم!';good(q.ok);}
       }else bad(names[g.dataset.c]+'... دوّر على '+q.seq[k][1]);
     }));
   }
