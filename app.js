@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=7;
+window.APP_VERSION=8;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -61,6 +61,7 @@ const TILES=[
  ['memory','لعبة الذاكرة','linear-gradient(135deg,#6aa8ff,#2F7BE0)',`<img src="${IMG('didi_b')}">`],
  ['count','نعدّ سوا','linear-gradient(135deg,#5ad68a,#28a55a)','🍎'],
  ['colors','الألوان','linear-gradient(135deg,#ffcf4d,#f5a300)','🎨'],
+ ['harakat','مدرسة الحروف','linear-gradient(135deg,#ffd86b,#ff7a1a)','بَ بُ بِ'],
  ['letters','الحروف','linear-gradient(135deg,#c28bff,#8a52f0)','أ ب'],
  ['shapes','الأشكال','linear-gradient(135deg,#4dd6e0,#1aa3b8)','⭐'],
  ['pop','فرقع البلالين','linear-gradient(135deg,#ff8fc0,#ff5a9e)','🎈'],
