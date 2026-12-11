@@ -194,5 +194,17 @@ G.size=function(){
     if(s===target){b.style.transform='scale(1.2)';cheer('صح! ده '+word+'!');setTimeout(G.size,2000);}
     else{sfx.no();say(s>target?'ده كبير، دوّر على '+word:'ده صغير، دوّر على '+word);b.style.opacity='.4';}});
 };
+/* ---------- odd one out ---------- */
+G.odd=function(){
+  setView('game');
+  const PAIRS=[['🍎','🍌'],['🐱','🐶'],['🚗','🚌'],['⭐','🌙'],['🐟','🐥'],['🌻','🌳'],['⚽','🎈'],['🐘','🐭'],['🍓','🍇'],['🏠','🚀']];
+  const [a,b]=shuffle(PAIRS[R(PAIRS.length)].slice());
+  const n=4;const k=R(n);
+  const m=shell('مين المختلف؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>دوس على الحاجة <b>المختلفة</b>!</span></div><div class="play" style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:20px">${Array.from({length:n},(_,i)=>`<button data-i="${i}" style="background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .2s;padding:10px"><span style="font-size:min(18vh,110px);line-height:1.1;display:block">${i===k?b:a}</span></button>`).join('')}</div></div>`);
+  say('مين المختلف؟ دوس على الحاجة المختلفة');
+  m.querySelectorAll('.play button').forEach(bt=>bt.onclick=()=>{
+    if(+bt.dataset.i===k){bt.style.transform='scale(1.15)';bt.style.background='#d8ffe0';cheer('صح! دي مختلفة عن الباقي!');setTimeout(G.odd,2000);}
+    else{sfx.no();say('دي زي اللي جنبها، دوّر تاني');bt.style.opacity='.4';}});
+};
 window.GAMES=G;
 })();
