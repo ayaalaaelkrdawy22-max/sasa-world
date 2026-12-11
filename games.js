@@ -180,5 +180,19 @@ G.order=function(max){
     if(n===next){b.classList.add('done');b.style.opacity='.4';sfx.tap();say(NUMW[n]);next++;if(next>max){cheer('رتّبتهم كلهم! برافو!');setTimeout(()=>G.order(max),2000);}else $('#pr').textContent='اللي بعده: '+AR[next];}
     else{sfx.no();say('لأ، دوّر على '+NUMW[next]);}});
 };
+/* ---------- big / small ---------- */
+G.size=function(){
+  setView('game');
+  const ITEMS=['🐘','🍎','⭐','🚗','🐟','🎈','🐻','🌻','🏠','🐥'];
+  const it=ITEMS[R(ITEMS.length)];const big=Math.random()<.5;
+  const n=3;const sizes=shuffle([60,110,170]).slice(0,n);
+  const target=big?Math.max(...sizes):Math.min(...sizes);
+  const word=big?'الأكبر':'الأصغر';
+  const m=shell('كبير وصغير',`<div class="panel"><div class="prompt"><img src="${IMG(big?'sasa_b':'didi_a')}" alt=""><span>دوس على <b>${word}</b>!</span></div><div class="play" style="display:flex;align-items:flex-end;justify-content:space-around;padding:30px 10px">${sizes.map((s,i)=>`<button data-i="${i}" style="background:none;font-size:${s}px;line-height:1;transition:transform .2s">${it}</button>`).join('')}</div></div>`);
+  say('دوس على '+word);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const s=sizes[+b.dataset.i];
+    if(s===target){b.style.transform='scale(1.2)';cheer('صح! ده '+word+'!');setTimeout(G.size,2000);}
+    else{sfx.no();say(s>target?'ده كبير، دوّر على '+word:'ده صغير، دوّر على '+word);b.style.opacity='.4';}});
+};
 window.GAMES=G;
 })();

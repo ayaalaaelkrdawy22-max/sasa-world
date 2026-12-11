@@ -1,5 +1,5 @@
 /* network-first with offline cache */
-const C='sasa-v4';
+const C='sasa-v5';
 const PRE=['./','index.html','app.js','games.js','stories.js','scenes.js','version.json',
 'img/sasa_a.webp','img/sasa_b.webp','img/sasa_c.webp','img/didi_a.webp','img/didi_b.webp','img/didi_c.webp','img/sasa_sheet.jpg','img/didi_sheet.jpg',
 'fonts/b700a.woff2','fonts/b700l.woff2','fonts/b800a.woff2','fonts/lz.woff2','fonts/lzl.woff2'];
