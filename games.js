@@ -206,17 +206,19 @@ G.odd=function(){
     if(+bt.dataset.i===k){bt.style.transform='scale(1.15)';bt.style.background='#d8ffe0';cheer('صح! دي مختلفة عن الباقي!');setTimeout(G.odd,2000);}
     else{sfx.no();say('دي زي اللي جنبها، دوّر تاني');bt.style.opacity='.4';}});
 };
-/* ---------- animal sounds ---------- */
+/* ---------- animal sounds (real recordings) ---------- */
 G.sounds=function(){
   setView('game');
-  const A=[['🐮','البقرة','مووووو'],['🐱','القطة','نياو نياو'],['🐶','الكلب','هو هو هو'],['🐑','الخروف','ماااء ماااء'],['🐔','الفرخة','كاك كاك كاك'],['🦁','الأسد','أاااارررر'],['🦆','البطة','كواك كواك'],['🐴','الحصان','هييييي'],['🐸','الضفدع','نق نق'],['🐝','النحلة','زززززز']];
+  const A=[['🐮','البقرة','cow'],['🐱','القطة','cat'],['🐶','الكلب','dog'],['🐑','الخروف','sheep'],['🐔','الفرخة','hen'],['🐓','الديك','rooster'],['🐸','الضفدع','frog'],['🐝','النحلة','bee'],['🐦‍⬛','الغراب','crow'],['🐦','العصفور','bird']];
   const opts=shuffle(A.slice()).slice(0,3);const t=opts[R(3)];
-  const m=shell('مين بيقول كده؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>مين بيقول: <b>${t[2]}</b>؟</span><button id="again" style="font-size:34px;background:#fff;border-radius:50%;width:64px;height:64px;margin-inline-start:10px">🔊</button></div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:center;padding:24px;flex-wrap:wrap">${opts.map((o,i)=>`<button data-i="${i}" style="background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:14px 20px;transition:transform .2s"><span style="font-size:min(20vh,120px);line-height:1.1;display:block">${o[0]}</span></button>`).join('')}</div></div>`);
-  const ask=()=>say('مين بيقول '+t[2]+'؟');ask();
-  m.querySelector('#again').onclick=ask;
+  const m=shell('مين بيقول كده؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>اسمع الصوت... مين بيعمل كده؟</span><button id="again" style="font-size:34px;background:#fff;border-radius:50%;width:70px;height:70px;margin-inline-start:10px">🔊</button></div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:center;padding:24px;flex-wrap:wrap">${opts.map((o,i)=>`<button data-i="${i}" style="background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:14px 20px;transition:transform .2s"><span style="font-size:min(20vh,120px);line-height:1.1;display:block">${o[0]}</span></button>`).join('')}</div></div>`);
+  let cur=null;const play=()=>{try{if(cur)cur.pause();}catch(e){}cur=CORE.snd(t[2]);};
+  say('اسمع الصوت. مين بيعمل كده؟');setTimeout(play,1900);
+  m.querySelector('#again').onclick=play;
+  CORE.setLeave(()=>{try{if(cur)cur.pause();}catch(e){}});
   m.querySelectorAll('.play button').forEach(bt=>bt.onclick=()=>{const o=opts[+bt.dataset.i];
-    if(o===t){bt.style.transform='scale(1.15)';bt.style.background='#d8ffe0';cheer('صح! '+o[1]+' بتقول '+o[2]);setTimeout(G.sounds,2600);}
-    else{sfx.no();say(o[1]+' بتقول '+o[2]+'. دوّر تاني');bt.style.opacity='.4';}});
+    if(o===t){bt.style.transform='scale(1.15)';bt.style.background='#d8ffe0';cheer('صح! ده صوت '+o[1]);setTimeout(()=>{cur=CORE.snd(o[2]);},1800);setTimeout(G.sounds,4500);}
+    else{sfx.no();try{if(cur)cur.pause();}catch(e){}cur=CORE.snd(o[2],.7);setTimeout(()=>say('ده صوت '+o[1]+'. اسمع تاني'),1600);bt.style.opacity='.4';}});
 };
 window.GAMES=G;
 })();

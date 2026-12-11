@@ -125,7 +125,7 @@ G.hk_learn=function(l){
     <div class="sec">كلمات بتبدأ بحرف ${LN[l]}</div><div class="wgrid">${words.map(x=>`<button class="wc" data-w="${x.w}"><i>${x.e}</i>${x.w}</button>`).join('')}</div></div>`,{up:()=>G.hk_learn()});
   say('حرف '+LN[l]+'. '+s.short.map(x=>x[0]).join('، '));
   m.querySelectorAll('.sy button').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.s);b.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});CORE.addStar(0);});
-  m.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.w);});
+  m.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.w);animSnd(b.dataset.w);});
   $('#all').onclick=()=>say([...s.short,...s.madd,...s.tanween].map(x=>x[0]).join('، '));
   $('#pv').onclick=()=>G.hk_learn(ABC[(i+ABC.length-1)%ABC.length]);
   $('#nx').onclick=()=>G.hk_learn(ABC[(i+1)%ABC.length]);
@@ -150,7 +150,7 @@ G.hk_join=function(idx,filt){
     <div class="lbl">${idx+1} من ${list.length} كلمة</div></div>`,{up});
   const run=()=>{const bs=[...m.querySelectorAll('#fm button')];bs.forEach(b=>b.style.opacity=.25);$('#jw').style.opacity=0;
     bs.forEach((b,k)=>setTimeout(()=>{b.style.opacity=1;sfx.tap();b.animate([{transform:'translateY(-14px)'},{transform:'none'}],{duration:300});},500*k+200));
-    setTimeout(()=>{$('#jw').style.opacity=1;$('#jw').animate([{transform:'scale(.6)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:500});say(x.w);CORE.addStar(0);},500*bs.length+400);};
+    setTimeout(()=>{$('#jw').style.opacity=1;$('#jw').animate([{transform:'scale(.6)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:500});say(x.w);animSnd(x.w);CORE.addStar(0);},500*bs.length+400);};
   run();
   m.querySelectorAll('.split button').forEach(b=>b.onclick=()=>{sfx.tap();say(gName(gs[+b.dataset.k]));});
   $('#go').onclick=run;
@@ -220,7 +220,7 @@ G.hk_words=function(){
   setView('game');
   const m=shell('قاموس الصور',css+`<div class="panel" style="width:100%"><div class="prompt"><img src="${IMG('didi_c')}" alt=""><span>${WB.length} كلمة مشكّلة! دوس على أي صورة واسمعها</span></div><div class="wgrid">${WB.map((x,k)=>`<button class="wc" data-k="${k}"><i>${x.e}</i>${x.w}</button>`).join('')}</div></div>`,{up});
   say('قاموس الصور. دوس على أي صورة واسمعها');
-  m.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{sfx.tap();const x=WB[+b.dataset.k];say(x.w);b.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:350});});
+  m.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{sfx.tap();const x=WB[+b.dataset.k];say(x.w);animSnd(x.w);b.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:350});});
   m.querySelectorAll('.wc').forEach(b=>b.ondblclick=()=>{const i=WB.findIndex(x=>x.w===WB[+b.dataset.k].w);G.hk_join(i,'');});
 };
 /* ================= 0. الدروس بالترتيب (على طريقة القاعدة النورانية / نور البيان) ================= */
@@ -262,7 +262,7 @@ G.hk_lesson=function(i){
   const nav=`<div class="chips"><button class="chip" id="pv">◀ الدرس اللي فات</button><button class="chip on" id="ok">✅ خلّصت الدرس</button><button class="chip" id="nx">الدرس الجاي ▶</button></div>`;
   const m=shell('الدرس '+(i+1)+': '+L.t,css+`<div class="panel" style="width:100%"><div class="prompt"><img src="${IMG(i%2?'didi_b':'sasa_c')}" alt=""><span>${L.d}</span></div>${body}${nav}</div>`,{up:G.hk_path});
   say(L.t+'. '+L.d.replace(/[":]/g,' '));
-  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.s);if(b.animate)b.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300});});
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.s);animSnd(b.dataset.s);if(b.animate)b.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300});});
   $('#pv').onclick=()=>G.hk_lesson((i+LESSONS.length-1)%LESSONS.length);
   $('#nx').onclick=()=>G.hk_lesson((i+1)%LESSONS.length);
   $('#ok').onclick=()=>{const d=store.get('hkdone',[]);if(!d.includes(i))d.push(i);store.set('hkdone',d);CORE.addStar(0);cheer('برافو! خلّصت درس '+L.t,1);setTimeout(()=>i+1<LESSONS.length?G.hk_lesson(i+1):G.hk_path(),2600);};

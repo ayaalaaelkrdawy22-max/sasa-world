@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=8;
+window.APP_VERSION=9;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -18,20 +18,34 @@ function addStar(n=1){stars+=n;store.set('stars',stars);const el=$('#starN');if(
 /* ---- sound ---- */
 let ac=null;
 function tone(seq,type='triangle',vol=.22){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;seq.forEach(([f,at,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t+at);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g).connect(ac.destination);o.start(t+at);o.stop(t+at+d+.05);});}catch(e){}}
+/* real recorded sounds (snd/*.mp3), tones as fallback */
+const SND={};
+function snd(name,vol=1){try{let a=SND[name];if(!a){a=SND[name]=new Audio('snd/'+name+'.mp3');a.preload='auto';}
+  if(!a.paused){a=a.cloneNode();}a.volume=vol;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});return a;}catch(e){return null;}}
+['fx_ok','fx_no','fx_pop','fx_win'].forEach(n=>{try{SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto';}catch(e){}});
 const sfx={
-  ok:()=>tone([[523,0,.25],[659,.1,.25],[784,.2,.35]]),
-  no:()=>tone([[300,0,.2],[240,.15,.3]],'sine'),
+  ok:()=>{if(!snd('fx_ok',.8))tone([[523,0,.25],[659,.1,.25],[784,.2,.35]]);},
+  no:()=>{if(!snd('fx_no',.5))tone([[300,0,.2],[240,.15,.3]],'sine');},
   tap:()=>tone([[880,0,.12]],'sine',.15),
-  pop:()=>{tone([[1200,0,.06],[500,.02,.12]],'square',.12);},
+  pop:()=>{if(!snd('fx_pop',.9))tone([[1200,0,.06],[500,.02,.12]],'square',.12);},
   flip:()=>tone([[660,0,.1]],'sine',.12),
-  win:()=>tone([[523,0,.2],[659,.12,.2],[784,.24,.2],[1047,.36,.5]])
+  win:()=>{if(!snd('fx_win',.8))tone([[523,0,.2],[659,.12,.2],[784,.24,.2],[1047,.36,.5]]);}
 };
 /* ---- voice (Android TTS bridge, else Web Speech) ---- */
+function cleanSpeech(text){
+  return String(text).replace(/<[^>]+>/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D]/gu,'')
+    .replace(/\.\.\.|…/g,'، ').replace(/[!؟?]+/g,m=>m[0]).replace(/[«»"()]/g,' ').replace(/\s+/g,' ').trim();
+}
+let bestV=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(!vs.length)return null;
+  const sc=v=>(/EG/i.test(v.lang)?50:0)+(/google|natural|neural|online|premium|enhanced/i.test(v.name)?100:0)+(v.localService?5:0);
+  vs.sort((a,b)=>sc(b)-sc(a));return vs[0];}catch(e){return null;}}
+try{speechSynthesis.onvoiceschanged=()=>{bestV=pickVoice();};}catch(e){}
 function say(text){
-  const t=String(text).replace(/<[^>]+>/g,' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,'').trim();
+  const t=cleanSpeech(text);
   if(!t)return;
   try{if(window.Android&&Android.speak){Android.speak(t);return;}}catch(e){}
-  try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);const vs=S.getVoices();const v=vs.find(v=>/^ar[-_]EG/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'ar-EG';u.rate=.9;S.speak(u);}catch(e){}
+  try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);const v=bestV||(bestV=pickVoice());if(v)u.voice=v;u.lang=v?v.lang:'ar-EG';u.rate=.88;u.pitch=1.1;S.speak(u);}catch(e){}
 }
 function hush(){try{if(window.Android&&Android.stop){Android.stop();return;}}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
 /* ---- cheer ---- */
@@ -171,7 +185,7 @@ function question(q,root){
   }
 }
 /* ---- exports ---- */
-window.CORE={reader,$,IMG,ICON,store,sfx,say,hush,cheer,confetti,addStar,shell,home,setView:v=>view=v,setLeave:f=>onLeave=f};
+window.CORE={reader,$,IMG,ICON,store,sfx,snd,say,hush,cheer,confetti,addStar,shell,home,setView:v=>view=v,setLeave:f=>onLeave=f};
 window.boot=function(){
   document.addEventListener('contextmenu',e=>e.preventDefault());
   try{speechSynthesis.getVoices();}catch(e){}
