@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=9;
+window.APP_VERSION=10;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -60,10 +60,11 @@ function cheer(msg,big){
 }
 /* ---- shell ---- */
 let view='home',onLeave=null;
+const VERNUM=String(window.APP_VERSION).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function shell(title,body,opts={}){
   if(onLeave){try{onLeave();}catch(e){}onLeave=null;}
   hush();
-  app.innerHTML=`<div class="bar">${opts.home?'':`<button class="round" id="back" aria-label="رجوع">${ICON.back}</button>`}<h1>${title}</h1>${opts.home?'<button class="chip" id="upd" style="font-size:18px">🔄 تحديث</button>':''}<div class="stars"><i>⭐</i><span id="starN">${stars}</span></div></div><div class="main" id="main">${body}</div>`;
+  app.innerHTML=`<div class="bar">${opts.home?'':`<button class="round" id="back" aria-label="رجوع">${ICON.back}</button>`}<h1>${title}</h1>${opts.home?'<button class="chip" id="upd" style="font-size:18px">🔄 تحديث <b style="background:#2F7BE0;color:#fff;border-radius:99px;padding:0 10px;margin-inline-start:4px">رقم '+VERNUM+'</b></button>':''}<div class="stars"><i>⭐</i><span id="starN">${stars}</span></div></div><div class="main" id="main">${body}</div>`;
   const b=$('#back');if(b)b.onclick=()=>{sfx.tap();(opts.up||home)();};
   return $('#main');
 }
