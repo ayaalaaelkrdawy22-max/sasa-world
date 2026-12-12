@@ -231,5 +231,17 @@ G.feelings=function(){
     if(o===t){b.style.transform='scale(1.15)';b.style.background='#d8ffe0';cheer('صح! ده '+t[1]+'. وإنت حاسس بإيه النهارده؟');setTimeout(G.feelings,3200);}
     else{sfx.no();say('ده '+o[1]+'. دوّر على '+t[1]);b.style.opacity='.4';}});
 };
+/* ---------- things that go together ---------- */
+G.pairs=function(){
+  setView('game');
+  const PR=[['👟','🧦','الجزمة مع الشراب'],['🪥','🦷','الفرشة مع السنان'],['🔑','🚪','المفتاح مع الباب'],['🐝','🍯','النحلة مع العسل'],['🐄','🥛','البقرة مع اللبن'],['🐔','🥚','الفرخة مع البيضة'],['✏️','📒','القلم مع الكراسة'],['🌧️','☂️','المطر مع الشمسية'],['🐟','🌊','السمكة مع البحر'],['🐒','🍌','القرد مع الموز'],['🍽️','🥄','الطبق مع المعلقة'],['🛏️','🧸','السرير مع الدبدوب'],['☀️','🕶️','الشمس مع النضارة'],['⚽','🥅','الكورة مع الجول']];
+  const p=PR[R(PR.length)];const others=shuffle(PR.filter(x=>x!==p)).slice(0,2).map(x=>x[1]);
+  const opts=shuffle([p[1],...others]);
+  const m=shell('حاجات مع بعض',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>إيه اللي بيروح مع دي؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${p[0]}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:center;padding:14px;flex-wrap:wrap">${opts.map((o,i)=>`<button data-i="${i}" style="background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:12px 20px;transition:transform .2s"><span style="font-size:min(18vh,110px);line-height:1.1;display:block">${o}</span></button>`).join('')}</div></div>`);
+  say('إيه اللي بيروح مع دي؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
+    if(o===p[1]){b.style.transform='scale(1.15)';b.style.background='#d8ffe0';cheer('صح! '+p[2]);setTimeout(G.pairs,2600);}
+    else{sfx.no();say('مش دي، فكّر تاني');b.style.opacity='.4';}});
+};
 window.GAMES=G;
 })();

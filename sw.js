@@ -1,5 +1,5 @@
 /* network-first with offline cache */
-const C='sasa-v13';
+const C='sasa-v14';
 const PRE=['./','index.html','app.js','games.js','harakat.js','english.js','stories.js','scenes.js','version.json',
 'img/sasa_a.webp','img/sasa_b.webp','img/sasa_c.webp','img/didi_a.webp','img/didi_b.webp','img/didi_c.webp','img/sasa_sheet.jpg','img/didi_sheet.jpg',
 'snd/fx_ok.mp3','snd/fx_no.mp3','snd/fx_pop.mp3','snd/fx_win.mp3','snd/cow.mp3','snd/cat.mp3','snd/dog.mp3','snd/sheep.mp3','snd/hen.mp3','snd/rooster.mp3','snd/frog.mp3','snd/bee.mp3','snd/crow.mp3','snd/bird.mp3',

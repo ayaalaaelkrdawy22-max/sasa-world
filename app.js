@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=13;
+window.APP_VERSION=14;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -89,7 +89,8 @@ const TILES=[
  ['size','كبير وصغير','linear-gradient(135deg,#6be0c0,#1aa38a)','🐘🐭'],
  ['odd','مين المختلف؟','linear-gradient(135deg,#c79bff,#7a4bd6)','🍎🍌'],
  ['sounds','مين بيقول كده؟','linear-gradient(135deg,#ffd86b,#f0a020)','🐮🔊'],
- ['feelings','إزاي حاسس؟','linear-gradient(135deg,#ff9ec4,#ff5a9e)','😊😢']
+ ['feelings','إزاي حاسس؟','linear-gradient(135deg,#ff9ec4,#ff5a9e)','😊😢'],
+ ['pairs','حاجات مع بعض','linear-gradient(135deg,#7fd3ff,#2F7BE0)','👟🧦']
 ];
 function home(){
   view='home';
@@ -196,7 +197,7 @@ window.boot=function(){
   home();
   setTimeout(()=>checkUpdate(false),2500);
   try{const h=location.hash.slice(1);let m;
-    if((m=h.match(/^s(\d)p(-?\d+)$/)))CORE.reader(STORIES[+m[1]],+m[2]);
+    if((m=h.match(/^s(\d+)p(-?\d+)$/)))CORE.reader(STORIES[+m[1]],+m[2]);
     else if((m=h.match(/^g-(\w+)$/)))window.GAMES[m[1]]();
     else if(h==='stories')storyList();}catch(e){}
 };
