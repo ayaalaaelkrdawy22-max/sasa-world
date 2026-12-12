@@ -243,5 +243,16 @@ G.pairs=function(){
     if(o===p[1]){b.style.transform='scale(1.15)';b.style.background='#d8ffe0';cheer('صح! '+p[2]);setTimeout(G.pairs,2600);}
     else{sfx.no();say('مش دي، فكّر تاني');b.style.opacity='.4';}});
 };
+/* ---------- day or night ---------- */
+G.daynight=function(){
+  setView('game');
+  const IT=[['☀️','الشمس','d'],['🌙','القمر','n'],['⭐','النجوم','n'],['🦉','البومة بتصحى','n'],['🐓','الديك بيصحّي الناس','d'],['🏫','نروح الحضانة','d'],['🛏️','ننام في السرير','n'],['🍳','الفطار','d'],['🌈','قوس قزح','d'],['🦇','الوطواط','n'],['🩳','نلعب في الجنينة','d'],['🌃','النور مطفي والسما ضلمة','n']];
+  const t=IT[R(IT.length)];
+  const m=shell('نهار ولا ليل؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${t[1]}... بالنهار ولا بالليل؟</span></div><div style="text-align:center;font-size:min(24vh,150px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:24px;justify-content:center;padding:14px">${[['d','☀️','النهار','linear-gradient(#8fd8ff,#fff3b0)'],['n','🌙','الليل','linear-gradient(#1c2a5a,#4a3c8c)']].map(([k,e,n,bg])=>`<button data-k="${k}" style="background:${bg};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.18);padding:14px 30px;color:${k==='n'?'#fff':'#2a1e14'};font-size:30px;min-width:200px"><span style="display:block;font-size:min(16vh,100px);line-height:1.1">${e}</span>${n}</button>`).join('')}</div></div>`);
+  say(t[1]+'... بالنهار ولا بالليل؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='d'?'بالنهار':'بالليل'));setTimeout(G.daynight,2600);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
