@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=12;
+window.APP_VERSION=13;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -88,7 +88,8 @@ const TILES=[
  ['order','رتّب الأرقام','linear-gradient(135deg,#ffb14d,#E8453C)','١٢٣'],
  ['size','كبير وصغير','linear-gradient(135deg,#6be0c0,#1aa38a)','🐘🐭'],
  ['odd','مين المختلف؟','linear-gradient(135deg,#c79bff,#7a4bd6)','🍎🍌'],
- ['sounds','مين بيقول كده؟','linear-gradient(135deg,#ffd86b,#f0a020)','🐮🔊']
+ ['sounds','مين بيقول كده؟','linear-gradient(135deg,#ffd86b,#f0a020)','🐮🔊'],
+ ['feelings','إزاي حاسس؟','linear-gradient(135deg,#ff9ec4,#ff5a9e)','😊😢']
 ];
 function home(){
   view='home';

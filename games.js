@@ -220,5 +220,16 @@ G.sounds=function(){
     if(o===t){bt.style.transform='scale(1.15)';bt.style.background='#d8ffe0';cheer('صح! ده صوت '+o[1]);setTimeout(()=>{cur=CORE.snd(o[2]);},1800);setTimeout(G.sounds,4500);}
     else{sfx.no();try{if(cur)cur.pause();}catch(e){}cur=CORE.snd(o[2],.7);setTimeout(()=>say('ده صوت '+o[1]+'. اسمع تاني'),1600);bt.style.opacity='.4';}});
 };
+/* ---------- feelings ---------- */
+G.feelings=function(){
+  setView('game');
+  const F=[['😊','مبسوط'],['😢','زعلان'],['😠','متضايق'],['😨','خايف'],['😮','مستغرب'],['😴','نعسان'],['🤒','عيّان'],['😂','بيضحك']];
+  const opts=shuffle(F.slice()).slice(0,3),t=opts[R(3)];
+  const m=shell('إزاي حاسس؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_a')}" alt=""><span>فين الوش اللي <b>${t[1]}</b>؟</span></div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:center;padding:24px;flex-wrap:wrap">${opts.map((o,i)=>`<button data-i="${i}" style="background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:14px 20px;transition:transform .2s"><span style="font-size:min(22vh,130px);line-height:1.1;display:block">${o[0]}</span></button>`).join('')}</div></div>`);
+  say('فين الوش اللي '+t[1]+'؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
+    if(o===t){b.style.transform='scale(1.15)';b.style.background='#d8ffe0';cheer('صح! ده '+t[1]+'. وإنت حاسس بإيه النهارده؟');setTimeout(G.feelings,3200);}
+    else{sfx.no();say('ده '+o[1]+'. دوّر على '+t[1]);b.style.opacity='.4';}});
+};
 window.GAMES=G;
 })();
