@@ -283,5 +283,17 @@ G.simon=function(len){
     if(i===seq[pos]){pos++;if(pos===seq.length){busy=true;cheer(len>=4?'ذاكرة حديد!':'برافو! كمّل');setTimeout(()=>G.simon(Math.min(len+1,6)),2300);}}
     else{busy=true;sfx.no();say('ولا يهمك، نجرب تاني');setTimeout(()=>G.simon(Math.max(2,len-1)),1800);}});
 };
+/* ---------- where does it live? ---------- */
+G.home2=function(){
+  setView('game');
+  const H=[['sea','🌊','البحر','linear-gradient(#7fd3ff,#2F7BE0)'],['farm','🏡','المزرعة','linear-gradient(#bff0a8,#3DBB6C)'],['sky','☁️','السما','linear-gradient(#e8f6ff,#9fd3ff)'],['jungle','🌴','الغابة','linear-gradient(#9be29b,#1f7a3a)']];
+  const A=[['🐟','السمكة','sea'],['🐙','الأخطبوط','sea'],['🐬','الدولفين','sea'],['🦀','الكابوريا','sea'],['🐄','البقرة','farm'],['🐑','الخروف','farm'],['🐔','الفرخة','farm'],['🐴','الحصان','farm'],['🦅','النسر','sky'],['🐦','العصفور','sky'],['🦋','الفراشة','sky'],['🦁','الأسد','jungle'],['🐒','القرد','jungle'],['🐘','الفيل','jungle'],['🦓','الحمار الوحشي','jungle']];
+  const a=A[R(A.length)];const opts=shuffle(H).slice(0,3);if(!opts.find(h=>h[0]===a[2]))opts[R(3)]=H.find(h=>h[0]===a[2]);
+  const m=shell('فين بيته؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${a[1]} عايش فين؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${a[0]}</div><div class="play" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px">${opts.map((h,i)=>`<button data-i="${i}" style="background:${h[3]};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px;font-size:28px;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${h[1]}</span>${h[2]}</button>`).join('')}</div></div>`);
+  say(a[1]+' عايش فين؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const h=opts[+b.dataset.i];
+    if(h[0]===a[2]){b.style.transform='scale(1.08)';cheer('صح! '+a[1]+' عايش في '+h[2]);setTimeout(G.home2,2600);}
+    else{sfx.no();say('لأ، '+a[1]+' مش عايش في '+h[2]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
