@@ -268,5 +268,20 @@ G.more=function(){
     if(k===win){bt.style.background='#d8ffe0';cheer('صح! '+(k?b:a)+' '+w+' من '+(k?a:b));setTimeout(G.more,2600);}
     else{sfx.no();say('عدّهم تاني: هنا '+(k?b:a)+' وهنا '+(k?a:b));bt.style.opacity='.5';}});
 };
+/* ---------- copy the colors (simon) ---------- */
+G.simon=function(len){
+  setView('game');len=+(len||2);
+  const PADS=[['#E8453C','الأحمر',523],['#2F7BE0','الأزرق',659],['#3DBB6C','الأخضر',784],['#FFC928','الأصفر',880]];
+  const seq=Array.from({length:len},()=>R(4));let pos=-1,busy=true;
+  const m=shell('قلّد الألوان',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span id="sm">بص كويس على الألوان اللي بتنوّر...</span><b style="margin-inline-start:auto">مستوى ${len-1}</b></div><div class="play" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:auto;padding:10px">${PADS.map((p,i)=>`<button data-i="${i}" style="background:${p[0]};border-radius:36px;aspect-ratio:1.4;opacity:.45;box-shadow:0 8px 0 rgba(0,0,0,.2);transition:opacity .15s,transform .15s"></button>`).join('')}</div></div>`);
+  const bs=[...m.querySelectorAll('.play button')];
+  const flash=i=>{bs[i].style.opacity='1';bs[i].style.transform='scale(1.06)';CORE.sfx.tap();setTimeout(()=>{bs[i].style.opacity='.45';bs[i].style.transform='none';},420);};
+  say('بص كويس واعمل زيي');
+  seq.forEach((v,k)=>setTimeout(()=>flash(v),1600+k*750));
+  setTimeout(()=>{busy=false;pos=0;$('#sm').textContent='دورك! دوس على نفس الألوان';say('دورك');},1600+len*750);
+  bs.forEach((b,i)=>b.onclick=()=>{if(busy)return;flash(i);
+    if(i===seq[pos]){pos++;if(pos===seq.length){busy=true;cheer(len>=4?'ذاكرة حديد!':'برافو! كمّل');setTimeout(()=>G.simon(Math.min(len+1,6)),2300);}}
+    else{busy=true;sfx.no();say('ولا يهمك، نجرب تاني');setTimeout(()=>G.simon(Math.max(2,len-1)),1800);}});
+};
 window.GAMES=G;
 })();
