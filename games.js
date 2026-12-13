@@ -254,5 +254,19 @@ G.daynight=function(){
     if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='d'?'بالنهار':'بالليل'));setTimeout(G.daynight,2600);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- more or less ---------- */
+G.more=function(){
+  setView('game');
+  const E=['🍎','⭐','🐟','🎈','🍓','🚗','🐥','🌸'];
+  const e=E[R(E.length)];let a=1+R(6),b=1+R(6);while(b===a)b=1+R(6);
+  const askMore=Math.random()<.6;const win=askMore?(a>b?0:1):(a<b?0:1);
+  const box=(n,k)=>`<button data-k="${k}" style="background:#fff;border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.14);padding:16px;min-height:min(46vh,340px);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;font-size:min(9vh,64px);line-height:1.1">${Array(n).fill(e).join(' ')}</button>`;
+  const w=askMore?'أكتر':'أقل';
+  const m=shell('أكتر ولا أقل؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>فين <b>${w}</b>؟</span></div><div class="play" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:10px">${box(a,0)}${box(b,1)}</div></div>`);
+  say('فين '+w+'؟');
+  m.querySelectorAll('.play button').forEach(bt=>bt.onclick=()=>{const k=+bt.dataset.k;
+    if(k===win){bt.style.background='#d8ffe0';cheer('صح! '+(k?b:a)+' '+w+' من '+(k?a:b));setTimeout(G.more,2600);}
+    else{sfx.no();say('عدّهم تاني: هنا '+(k?b:a)+' وهنا '+(k?a:b));bt.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
