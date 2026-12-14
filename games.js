@@ -295,5 +295,16 @@ G.home2=function(){
     if(h[0]===a[2]){b.style.transform='scale(1.08)';cheer('صح! '+a[1]+' عايش في '+h[2]);setTimeout(G.home2,2600);}
     else{sfx.no();say('لأ، '+a[1]+' مش عايش في '+h[2]);b.style.opacity='.5';}});
 };
+/* ---------- fruit or vegetable ---------- */
+G.fruitveg=function(){
+  setView('game');
+  const IT=[['🍎','التفاحة','f'],['🍌','الموزة','f'],['🍇','العنب','f'],['🍓','الفراولة','f'],['🍊','البرتقانة','f'],['🍉','البطيخة','f'],['🍐','الكمّثرى','f'],['🥭','المانجة','f'],['🥕','الجزرة','v'],['🥒','الخيارة','v'],['🍅','الطماطماية','v'],['🥔','البطاطساية','v'],['🧅','البصلة','v'],['🥦','البروكلي','v'],['🌽','الدرة','v'],['🫑','الفلفلاية','v']];
+  const t=IT[R(IT.length)];
+  const m=shell('فاكهة ولا خضار؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${t[1]}... فاكهة ولا خضار؟</span></div><div style="text-align:center;font-size:min(24vh,150px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:24px;justify-content:center;padding:14px">${[['f','🍎🍌','فاكهة','linear-gradient(#ffd1dc,#ff8fa3)'],['v','🥕🥦','خضار','linear-gradient(#d4f7c5,#6fcf73)']].map(([k,e,n,bg])=>`<button data-k="${k}" style="background:${bg};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.18);padding:14px 30px;color:#2a1e14;font-size:30px;min-width:200px"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${e}</span>${n}</button>`).join('')}</div></div>`);
+  say(t[1]+'... فاكهة ولا خضار؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='f'?'فاكهة':'خضار'));setTimeout(G.fruitveg,2600);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
