@@ -317,5 +317,16 @@ G.hotcold=function(){
     if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='h'?'سخن':'ساقع'));setTimeout(G.hotcold,2600);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- jobs ---------- */
+G.jobs=function(){
+  setView('game');
+  const J=[['👨‍⚕️','الدكتور','🩺','بيعالج العيانين'],['👨‍🚒','المطافي','🚒','بيطفي النار'],['👨‍🍳','الطبّاخ','🍳','بيطبخ الأكل'],['👨‍🌾','الفلاح','🌾','بيزرع الأرض'],['👮','الشرطي','🚓','بيحمي الناس'],['👨‍🏫','المدرّس','📚','بيعلّم الأولاد'],['👨‍✈️','الطيّار','✈️','بيسوق الطيارة'],['🧑‍🔧','الميكانيكي','🔧','بيصلّح العربيات']];
+  const j=J[R(J.length)];const opts=shuffle(J.filter(x=>x!==j)).slice(0,2).concat([j]);const o=shuffle(opts);
+  const m=shell('مين بيشتغل كده؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>مين ${j[3]}؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${j[2]}</div><div class="play" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff6d8,#ffd27a);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px;font-size:28px;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say('مين '+j[3]+'؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===j){b.style.transform='scale(1.08)';cheer('صح! '+j[1]+' '+j[3]);setTimeout(G.jobs,2600);}
+    else{sfx.no();say('لأ، '+x[1]+' '+x[3]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

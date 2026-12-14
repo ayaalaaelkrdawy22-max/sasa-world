@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=20;
+window.APP_VERSION=21;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -96,7 +96,8 @@ const TILES=[
  ['simon','قلّد الألوان','linear-gradient(135deg,#E8453C,#2F7BE0)','🔴🔵🟢'],
  ['home2','فين بيته؟','linear-gradient(135deg,#7fd3ff,#3DBB6C)','🐟🌊'],
  ['fruitveg','فاكهة ولا خضار؟','linear-gradient(135deg,#ff8fa3,#6fcf73)','🍎🥕'],
- ['hotcold','سخن ولا ساقع؟','linear-gradient(135deg,#ff6a3d,#7cc8ff)','🔥❄️']
+ ['hotcold','سخن ولا ساقع؟','linear-gradient(135deg,#ff6a3d,#7cc8ff)','🔥❄️'],
+ ['jobs','مين بيشتغل كده؟','linear-gradient(135deg,#ffd27a,#2F7BE0)','👨‍🚒🩺']
 ];
 function home(){
   view='home';
