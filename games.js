@@ -306,5 +306,16 @@ G.fruitveg=function(){
     if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='f'?'فاكهة':'خضار'));setTimeout(G.fruitveg,2600);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- hot or cold ---------- */
+G.hotcold=function(){
+  setView('game');
+  const IT=[['☀️','الشمس','h'],['🔥','النار','h'],['☕','الشاي','h'],['🍲','الشوربة','h'],['🌋','البركان','h'],['🍳','الطاسة على النار','h'],['🧊','التلج','c'],['🍦','الآيس كريم','c'],['⛄','راجل التلج','c'],['❄️','ندفة التلج','c'],['🐧','البطريق عايش في مكان','c'],['🥶','الجو في الشتا','c']];
+  const t=IT[R(IT.length)];
+  const m=shell('سخن ولا ساقع؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_a')}" alt=""><span>${t[1]}... سخن ولا ساقع؟</span></div><div style="text-align:center;font-size:min(24vh,150px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:24px;justify-content:center;padding:14px">${[['h','🔥','سخن','linear-gradient(#ffd27a,#ff6a3d)'],['c','❄️','ساقع','linear-gradient(#e6f7ff,#7cc8ff)']].map(([k,e,n,bg])=>`<button data-k="${k}" style="background:${bg};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.18);padding:14px 30px;color:#2a1e14;font-size:30px;min-width:200px"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${e}</span>${n}</button>`).join('')}</div></div>`);
+  say(t[1]+'... سخن ولا ساقع؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===t[2]){b.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+(t[2]==='h'?'سخن':'ساقع'));setTimeout(G.hotcold,2600);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
