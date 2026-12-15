@@ -328,5 +328,19 @@ G.jobs=function(){
     if(x===j){b.style.transform='scale(1.08)';cheer('صح! '+j[1]+' '+j[3]);setTimeout(G.jobs,2600);}
     else{sfx.no();say('لأ، '+x[1]+' '+x[3]);b.style.opacity='.5';}});
 };
+/* ---------- what to wear ---------- */
+G.wear=function(){
+  setView('game');
+  const W=[['☀️','الجو حر والشمس جامدة',['🧢','🩳','🕶️']],['🌧️','الجو بيمطر',['☂️','🥾']],['❄️','الجو برد أوي',['🧥','🧣','🧤']],['🏖️','رايحين البحر',['👙','🩴']],['🌙','وقت النوم',['🩲','🛌']]];
+  const N={'🧢':'الكاب','🩳':'الشورت','🕶️':'النضارة الشمس','☂️':'الشمسية','🥾':'البوت','🧥':'الجاكيت','🧣':'الكوفية','🧤':'الجوانتي','👙':'المايوه','🩴':'الشبشب','🩲':'البيجامة','🛌':'البطانية'};
+  const w=W[R(W.length)];const good=w[2][R(w[2].length)];
+  const bad=shuffle(W.filter(x=>x!==w).flatMap(x=>x[2]).filter(e=>!w[2].includes(e))).slice(0,2);
+  const o=shuffle([good].concat(bad));
+  const m=shell('نلبس إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${w[1]}... نلبس إيه؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${w[0]}</div><div class="play" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px">${o.map((e,i)=>`<button data-i="${i}" style="background:linear-gradient(#ffffff,#d9ecff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px;font-size:28px;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${e}</span>${N[e]}</button>`).join('')}</div></div>`);
+  say(w[1]+'... نلبس إيه؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const e=o[+b.dataset.i];
+    if(e===good){b.style.transform='scale(1.08)';cheer('صح! نلبس '+N[e]);setTimeout(G.wear,2600);}
+    else{sfx.no();say('لأ، '+N[e]+' مش مناسب دلوقتي');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
