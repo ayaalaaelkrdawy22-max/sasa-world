@@ -342,5 +342,18 @@ G.wear=function(){
     if(e===good){b.style.transform='scale(1.08)';cheer('صح! نلبس '+N[e]);setTimeout(G.wear,2600);}
     else{sfx.no();say('لأ، '+N[e]+' مش مناسب دلوقتي');b.style.opacity='.5';}});
 };
+/* ---------- where is it? (on / under / next to) ---------- */
+G.where=function(){
+  setView('game');
+  const T=[['🐱','القطة'],['⚽','الكورة'],['🐶','الكلب'],['🧸','الدبدوب'],['🐥','الكتكوت']];
+  const B=[['📦','الكرتونة'],['🪑','الكرسي'],['🛏️','السرير'],['🚗','العربية']];
+  const POS=[['up','فوق','left:50%;top:10%'],['down','تحت','left:50%;top:90%'],['side','جنب','left:80%;top:50%']];
+  const t=T[R(T.length)],b=B[R(B.length)],p=POS[R(3)];
+  const m=shell('فين؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${t[1]} فين؟</span></div><div style="position:relative;height:min(42vh,300px);margin:6px auto;width:min(70vw,520px)"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(20vh,150px);line-height:1">${b[0]}</span><span style="position:absolute;${p[2]};transform:translate(-50%,-50%);font-size:min(11vh,80px);line-height:1">${t[0]}</span></div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:10px">${POS.map(([k,n])=>`<button data-k="${k}" style="background:linear-gradient(#fff6d8,#ffd27a);border-radius:28px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:30px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a">${{up:'⬆️',down:'⬇️',side:'↔️'}[k]} ${n}</button>`).join('')}</div></div>`);
+  say(t[1]+' فين؟ فوق '+b[1]+'، ولا تحت، ولا جنب؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(x.dataset.k===p[0]){x.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+p[1]+' '+b[1]);setTimeout(G.where,2600);}
+    else{sfx.no();say('بص كويس، فكّر تاني');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
