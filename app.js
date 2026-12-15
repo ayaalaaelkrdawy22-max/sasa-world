@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=23;
+window.APP_VERSION=24;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -99,7 +99,8 @@ const TILES=[
  ['hotcold','سخن ولا ساقع؟','linear-gradient(135deg,#ff6a3d,#7cc8ff)','🔥❄️'],
  ['jobs','مين بيشتغل كده؟','linear-gradient(135deg,#ffd27a,#2F7BE0)','👨‍🚒🩺'],
  ['wear','نلبس إيه؟','linear-gradient(135deg,#7cc8ff,#FFC928)','🧥☂️'],
- ['where','فوق ولا تحت؟','linear-gradient(135deg,#FFC928,#9B6BFF)','🐱📦']
+ ['where','فوق ولا تحت؟','linear-gradient(135deg,#FFC928,#9B6BFF)','🐱📦'],
+ ['first','إيه الأول؟','linear-gradient(135deg,#ffe7b0,#3DBB6C)','🥚🐥']
 ];
 function home(){
   view='home';

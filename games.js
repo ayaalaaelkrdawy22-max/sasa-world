@@ -355,5 +355,16 @@ G.where=function(){
     if(x.dataset.k===p[0]){x.style.transform='scale(1.1)';cheer('صح! '+t[1]+' '+p[1]+' '+b[1]);setTimeout(G.where,2600);}
     else{sfx.no();say('بص كويس، فكّر تاني');x.style.opacity='.5';}});
 };
+/* ---------- what comes first? ---------- */
+G.first=function(){
+  setView('game');
+  const P2=[['🥚','البيضة','🐥','الكتكوت'],['🌱','الزرعة الصغيرة','🌻','الوردة الكبيرة'],['🧼','نغسل إيدينا','🍽️','ناكل'],['🌧️','المطر','🌈','قوس قزح'],['🛏️','نصحى من النوم','🎒','نروح الحضانة'],['🌾','القمح','🍞','العيش'],['🐛','الدودة','🦋','الفراشة'],['🧦','الشراب','👟','الجزمة'],['👶','البيبي الصغير','🧒','الولد الكبير']];
+  const p=P2[R(P2.length)];const o=shuffle([[p[0],p[1],1],[p[2],p[3],0]]);
+  const m=shell('إيه الأول؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>إيه اللي بيحصل الأول؟</span></div><div class="play" style="display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:18px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#ffffff,#ffe7b0);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:28px;min-width:220px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(22vh,140px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say('إيه اللي بيحصل الأول؟ '+o[0][1]+' ولا '+o[1][1]+'؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x[2]){b.style.transform='scale(1.08)';cheer('صح! الأول '+p[1]+'، وبعدين '+p[3]);setTimeout(G.first,2800);}
+    else{sfx.no();say('لأ، '+p[3]+' بييجي بعدين');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
