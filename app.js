@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=25;
+window.APP_VERSION=26;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -23,6 +23,10 @@ const SND={};
 function snd(name,vol=1){try{let a=SND[name];if(!a){a=SND[name]=new Audio('snd/'+name+'.mp3');a.preload='auto';}
   if(!a.paused){a=a.cloneNode();}a.volume=vol;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});return a;}catch(e){return null;}}
 ['fx_ok','fx_no','fx_pop','fx_win'].forEach(n=>{try{SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto';}catch(e){}});
+/* ---- no-repeat picker: goes through every item once, in random order, before repeating ---- */
+window.PICK=(k,a)=>{const D=PICK.d||(PICK.d={});let q=D[k];if(!q||!q.n||q.n!==a.length||!q.q.length){const ix=a.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}const last=q?q.last:-1;if(ix.length>1&&ix[ix.length-1]===last){[ix[0],ix[ix.length-1]]=[ix[ix.length-1],ix[0]];}q=D[k]={q:ix,n:a.length,last};}const i=q.q.pop();q.last=i;return a[i];};
+/* ---- go to the next round once: blocks double taps and does nothing if the child already left the game ---- */
+window.NEXT=(fn,ms)=>{const m=document.getElementById('main');if(!m||m.dataset.nx)return;m.dataset.nx=1;m.style.pointerEvents='none';setTimeout(()=>{if(document.getElementById('main')===m)fn();},ms);};
 const sfx={
   ok:()=>{if(!snd('fx_ok',.8))tone([[523,0,.25],[659,.1,.25],[784,.2,.35]]);},
   no:()=>{if(!snd('fx_no',.5))tone([[300,0,.2],[240,.15,.3]],'sine');},
@@ -112,14 +116,31 @@ function home(){
 }
 /* ---- self update ---- */
 const ONLINE=location.protocol==='https:';
+const SITE='https://ayaalaaelkrdawy22-max.github.io/sasa-world/';
+async function goOnline(manual){
+  /* opened from the copy inside the app (no internet at start): jump to the online version when it is reachable */
+  try{const r=await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){toast('فيه نت! بنفتح أحدث نسخة...');setTimeout(()=>location.href=SITE+'?t='+Date.now(),700);return;}}catch(e){}
+  if(manual){say('وصّل النت ودوس تحديث تاني');toast('وصّل النت ودوس تحديث تاني');}
+}
 async function checkUpdate(manual){
-  if(!ONLINE){if(manual){say('وصّل النت وافتح التطبيق تاني');toast('وصّل النت وافتح التطبيق تاني');}return;}
+  if(!ONLINE)return goOnline(manual);
   try{
     const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-    if(j.v>window.APP_VERSION){toast('فيه حاجات جديدة! بنحدّث...');try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(e){}setTimeout(()=>location.reload(),900);}
-    else if(manual){toast('عندك أحدث نسخة!');say('عندك أحدث نسخة');}
+    if(j.v>window.APP_VERSION){
+      const tried=+(sessionStorage.getItem('updTry')||0);
+      if(tried>=j.v&&!manual)return;
+      sessionStorage.setItem('updTry',j.v);
+      toast('فيه حاجات جديدة! بنحدّث...');
+      try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(e){}
+      try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(x=>x.update().catch(()=>{})));}catch(e){}
+      try{await Promise.all(['app.js','games.js','stories.js','scenes.js','harakat.js','english.js','index.html'].map(f=>fetch(f,{cache:'reload'}).catch(()=>{})));}catch(e){}
+      setTimeout(()=>location.replace(SITE+'?v='+j.v),600);
+    }
+    else if(manual){toast('عندك أحدث نسخة! رقم '+VERNUM);say('عندك أحدث نسخة');}
   }catch(e){if(manual)toast('مفيش نت دلوقتي');}
 }
+let lastCheck=0;
+window.appResume=()=>{if(Date.now()-lastCheck<60000)return;lastCheck=Date.now();checkUpdate(false);};
 function toast(t){const d=document.createElement('div');d.className='cheer';d.innerHTML=`<div class="c"><div class="t" style="margin:0">${t}</div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
 /* ---- scenes ---- */
 function scene(spec,{cover}={}){

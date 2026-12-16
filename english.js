@@ -245,7 +245,7 @@ G.en_listen=function(c){
   wireChips('ct',v=>G.en_listen(v));
   const ask=()=>sayEn(t.en);setTimeout(ask,400);$('#ag').onclick=ask;
   m.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];
-    if(o===t){b.style.borderColor='#3DBB6C';b.style.background='#d8ffe0';cheer('صح! '+o.ar);setTimeout(()=>sayEn('Yes! '+o.en),1700);setTimeout(()=>G.en_listen(c),3600);}
+    if(o===t){b.style.borderColor='#3DBB6C';b.style.background='#d8ffe0';cheer('صح! '+o.ar);setTimeout(()=>sayEn('Yes! '+o.en),1700);NEXT(()=>G.en_listen(c),3600);}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);setTimeout(()=>enAr('This is '+o.en,'دي '+o.ar,1300),300);}});
 };
 
@@ -260,7 +260,7 @@ G.en_letter=function(lv){
   wireChips('lv',v=>G.en_letter(v));
   const ask=()=>sayEn(lv==='match'?`Find small ${t[0]}`:`${t[0]}`);setTimeout(ask,300);$('#ag').onclick=ask;
   m.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const l=pick[+b.dataset.k];
-    if(l===t){b.style.background='#d8ffe0';cheer('صح! ده حرف '+t[0]);setTimeout(()=>sayEn(`${t[0]}, ${t[1]}`),1700);setTimeout(()=>G.en_letter(lv),3500);}
+    if(l===t){b.style.background='#d8ffe0';cheer('صح! ده حرف '+t[0]);setTimeout(()=>sayEn(`${t[0]}, ${t[1]}`),1700);NEXT(()=>G.en_letter(lv),3500);}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);setTimeout(()=>sayEn('This is '+l[0]),300);}});
 };
 
@@ -268,7 +268,7 @@ G.en_letter=function(lv){
 const SPW=ALLW.filter(w=>/^[a-z]{3,5}$/.test(w.en)&&!['colors','numbers'].includes(w.cat));
 G.en_spell=function(){
   setView('game');
-  const w=SPW[R(SPW.length)],L=w.en.toUpperCase().split('');
+  const w=PICK('e22',SPW),L=w.en.toUpperCase().split('');
   const extra=shuffle('ABCDEFGHIJKLMNOPRSTUW'.split('').filter(c=>!L.includes(c))).slice(0,2);
   const pool=shuffle([...L,...extra]);let step=0;
   const m=shell('Spell! ركّب الكلمة',css+`<div class="panel" ${W100}><div class="encard" style="padding:8px"><div class="emo">${w.e}</div><div class="ar">${w.ar}</div></div>
@@ -279,7 +279,7 @@ G.en_spell=function(){
   const ask=()=>sayEn(w.en+'. '+L.join(', '));setTimeout(ask,300);$('#ag').onclick=ask;
   m.querySelectorAll('.spell button').forEach(b=>b.onclick=()=>{const c=pool[+b.dataset.k];
     if(c===L[step]){sl[step].textContent=c;step++;b.style.visibility='hidden';sfx.tap();sayEn(c);
-      if(step===L.length){setTimeout(()=>{cheer('برافو! '+w.ar);},500);setTimeout(()=>sayEn(w.en+'! Great job!'),2100);setTimeout(G.en_spell,4300);}}
+      if(step===L.length){setTimeout(()=>{cheer('برافو! '+w.ar);},500);setTimeout(()=>sayEn(w.en+'! Great job!'),2100);NEXT(G.en_spell,4300);}}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);}});
 };
 window.EN_WORDS=ALLW;

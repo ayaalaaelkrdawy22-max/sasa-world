@@ -162,16 +162,16 @@ G.hk_join=function(idx,filt){
 /* ================= 3. اسمع واختار ================= */
 G.hk_listen=function(lv){
   setView('game');lv=lv||store.get('hkl','short');store.set('hkl',lv);
-  const l=ABC[R(ABC.length)],s=syl(l);
+  const l=PICK('h18',ABC),s=syl(l);
   const set=lv==='mix'?shuffle([...s.short,...s.madd,...s.tanween]).slice(0,3):s[lv];
-  const opts=shuffle(set),t=opts[R(opts.length)];
+  const opts=shuffle(set),t=PICK('h19',opts);
   const m=shell('اسمع واختار',css+`<div class="panel" style="width:100%">${chips([['short','فتحة وضمة وكسرة'],['madd','المدود'],['tanween','التنوين'],['mix','كله مع بعض']],lv,'lv')}
     <div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>اسمع كويس ودوس على الصح</span><button class="chip on" id="again" style="font-size:30px">🔊 تاني</button></div>
     <div class="sy">${opts.map((o,k)=>`<button data-k="${k}" style="border-color:${LC[k]}"><span class="s">${o[0]}</span></button>`).join('')}</div></div>`,{up});
   wireChips('lv',v=>G.hk_listen(v));
   const ask=()=>say(t[0]);setTimeout(ask,300);$('#again').onclick=ask;
   m.querySelectorAll('.sy button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];
-    if(o===t){b.style.background='#d8ffe0';cheer('صح! '+o[0]);setTimeout(()=>G.hk_listen(lv),2000);}
+    if(o===t){b.style.background='#d8ffe0';cheer('صح! '+o[0]);NEXT(()=>G.hk_listen(lv),2000);}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say('ده '+o[0]+'. اسمع تاني: '+t[0]);}});
 };
 
@@ -179,7 +179,7 @@ G.hk_listen=function(lv){
 G.hk_which=function(lv){
   setView('game');lv=lv||store.get('hkw','3');store.set('hkw',lv);
   const pool=lv==='3'?[F,D,K]:[F,D,K,SK,SH];
-  const l=ABC.filter(c=>c!=='أ')[R(27)],mk=pool[R(pool.length)];
+  const l=ABC.filter(c=>c!=='أ')[R(27)],mk=PICK('h20',pool);
   const t=mk===SH?l+SH+[F,D,K][R(3)]:l+mk;
   const opts=shuffle([mk,...shuffle(pool.filter(p=>p!==mk)).slice(0,2)]);
   const sym={[F]:'ـَ',[D]:'ـُ',[K]:'ـِ',[SK]:'ـْ',[SH]:'ـّ'};
@@ -190,7 +190,7 @@ G.hk_which=function(lv){
   wireChips('lv',v=>G.hk_which(v));
   say('الحرف ده عليه حركة إيه؟ '+t);
   m.querySelectorAll('.sy button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];
-    if(o===mk){b.style.background='#d8ffe0';cheer('صح! '+HN[mk]+'. '+t);setTimeout(()=>G.hk_which(lv),2100);}
+    if(o===mk){b.style.background='#d8ffe0';cheer('صح! '+HN[mk]+'. '+t);NEXT(()=>G.hk_which(lv),2100);}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say('دي '+HN[o]+'، بص تاني');}});
 };
 
@@ -198,7 +198,7 @@ G.hk_which=function(lv){
 G.hk_build=function(lv){
   setView('game');lv=lv||store.get('hkb','s');store.set('hkb',lv);
   const pool=WB.filter(x=>{const n=graph(x.w).length;return lv==='s'?n<=3:lv==='m'?n===4:n>=5;});
-  const x=pool[R(pool.length)],gs=graph(x.w);
+  const x=PICK('h21',pool),gs=graph(x.w);
   const order=shuffle(gs.map((g,k)=>k));
   let step=0;
   const m=shell('ركّب الكلمة',css+`<div class="panel" style="width:100%">${chips([['s','كلمات قصيرة'],['m','متوسطة'],['l','طويلة']],lv,'lv')}
@@ -211,7 +211,7 @@ G.hk_build=function(lv){
   say('ركّب كلمة '+x.w);
   m.querySelectorAll('#pc button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
     if(gs[k]===gs[step]){b.style.visibility='hidden';step++;sfx.tap();$('#bw').textContent=gs.slice(0,step).join('');say(gName(gs[k]));
-      if(step===gs.length){setTimeout(()=>{cheer('برافو! '+x.w);},500);setTimeout(()=>G.hk_build(lv),2800);}}
+      if(step===gs.length){setTimeout(()=>{cheer('برافو! '+x.w);},500);NEXT(()=>G.hk_build(lv),2800);}}
     else{sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say('مش ده، دوّر على '+gName(gs[step]));}});
 };
 
@@ -265,7 +265,7 @@ G.hk_lesson=function(i){
   m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.s);animSnd(b.dataset.s);if(b.animate)b.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300});});
   $('#pv').onclick=()=>G.hk_lesson((i+LESSONS.length-1)%LESSONS.length);
   $('#nx').onclick=()=>G.hk_lesson((i+1)%LESSONS.length);
-  $('#ok').onclick=()=>{const d=store.get('hkdone',[]);if(!d.includes(i))d.push(i);store.set('hkdone',d);CORE.addStar(0);cheer('برافو! خلّصت درس '+L.t,1);setTimeout(()=>i+1<LESSONS.length?G.hk_lesson(i+1):G.hk_path(),2600);};
+  $('#ok').onclick=()=>{const d=store.get('hkdone',[]);if(!d.includes(i))d.push(i);store.set('hkdone',d);CORE.addStar(0);cheer('برافو! خلّصت درس '+L.t,1);NEXT(()=>i+1<LESSONS.length?G.hk_lesson(i+1):G.hk_path(),2600);};
 };
 window.HK_LESSONS=LESSONS;
 
