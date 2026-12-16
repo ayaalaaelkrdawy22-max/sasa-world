@@ -380,5 +380,16 @@ G.beats=function(){
     if(+b.dataset.v===n){b.style.transform='scale(1.1)';cheer('صح! '+NUMW[n]+(n>2?' مرات':n===2?' مرتين':' مرة'));NEXT(G.beats,2800);}
     else{sfx.no();say('اسمع تاني');b.style.opacity='.5';setTimeout(play,900);}});
 };
+/* ---------- baby animals: who is mama? ---------- */
+G.mama=function(){
+  setView('game');
+  const A=[['🐥','الكتكوت','🐔','الفرخة'],['🐮','العجل الصغير','🐄','البقرة'],['🐱','القطّوطة الصغيرة','🐈','القطة'],['🐶','الجرو','🐕','الكلبة'],['🐛','اليرقة','🦋','الفراشة'],['🐴','المهر','🐎','الفرسة'],['🐵','القرد الصغير','🐒','القردة'],['🐰','الأرنب الصغير','🐇','الأرنبة'],['🐯','النمر الصغير','🐅','النمرة']];
+  const a=PICK('mama',A);const o=shuffle([a].concat(shuffle(A.filter(x=>x[3]!==a[3])).slice(0,2)));
+  const m=shell('مين ماما؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_c')}" alt=""><span>${a[1]}... مين مامته؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${a[0]}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff0f5,#ffc2d6);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 22px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(16vh,100px);line-height:1.1">${x[2]}</span>${x[3]}</button>`).join('')}</div></div>`);
+  say(a[1]+'... مين مامته؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===a){b.style.transform='scale(1.08)';cheer('صح! ماما '+a[1]+' هي '+a[3]);NEXT(G.mama,2800);}
+    else{sfx.no();say('لأ، دي '+x[3]+'. دوّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
