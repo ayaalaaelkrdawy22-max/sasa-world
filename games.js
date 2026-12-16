@@ -391,5 +391,16 @@ G.mama=function(){
     if(x===a){b.style.transform='scale(1.08)';cheer('صح! ماما '+a[1]+' هي '+a[3]);NEXT(G.mama,2800);}
     else{sfx.no();say('لأ، دي '+x[3]+'. دوّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- hear the number, tap the digit ---------- */
+G.numhear=function(){
+  setView('game');
+  const n=PICK('numhear',[1,2,3,4,5,6,7,8,9,10]);
+  const o=shuffle([n].concat(shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,2)));
+  const m=shell('اسمع الرقم',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>فين رقم ${NUMW[n]}؟</span></div><div style="text-align:center"><button id="ear" style="font-size:min(14vh,90px);background:none;box-shadow:none">🔊</button></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:14px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#e6f7ff,#7cc8ff);border-radius:32px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(20vh,130px)/1.2 L;min-width:170px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  const ask=()=>say('فين رقم '+NUMW[n]+'؟');ask();m.querySelector('#ear').onclick=ask;
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===n){b.style.transform='scale(1.1)';cheer('صح! ده رقم '+NUMW[n]);NEXT(G.numhear,2600);}
+    else{sfx.no();say('ده رقم '+NUMW[+b.dataset.v]+'. دوّر على '+NUMW[n]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
