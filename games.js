@@ -366,5 +366,19 @@ G.first=function(){
     if(x[2]){b.style.transform='scale(1.08)';cheer('صح! الأول '+p[1]+'، وبعدين '+p[3]);setTimeout(G.first,2800);}
     else{sfx.no();say('لأ، '+p[3]+' بييجي بعدين');b.style.opacity='.5';}});
 };
+/* ---------- listen and count the drum ---------- */
+G.beats=function(){
+  setView('game');
+  const n=1+R(5);let busy=true;
+  const opts=shuffle([n].concat(shuffle([1,2,3,4,5].filter(x=>x!==n)).slice(0,2)));
+  const m=shell('اسمع وعِدّ',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>الطبلة خبطت كام مرة؟</span></div><div style="text-align:center"><button id="drum" style="font-size:min(24vh,150px);line-height:1.1;background:none;box-shadow:none;transition:transform .12s">🥁</button><div style="font-size:22px;color:#5a6a7a">دوس على الطبلة عشان تسمع تاني</div></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${opts.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff6d8,#ffb84d);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 34px;font-size:min(12vh,72px);min-width:130px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  const drum=m.querySelector('#drum');
+  const play=()=>{busy=true;for(let i=0;i<n;i++)setTimeout(()=>{sfx.pop();drum.style.transform='scale(1.25)';setTimeout(()=>drum.style.transform='',150);},i*700);setTimeout(()=>busy=false,n*700);};
+  say('اسمع كويس، الطبلة هتخبط كام مرة؟');setTimeout(play,2600);
+  drum.onclick=()=>{if(!busy)play();};
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{if(busy)return;
+    if(+b.dataset.v===n){b.style.transform='scale(1.1)';cheer('صح! '+NUMW[n]+(n>2?' مرات':n===2?' مرتين':' مرة'));setTimeout(G.beats,2800);}
+    else{sfx.no();say('اسمع تاني');b.style.opacity='.5';setTimeout(play,900);}});
+};
 window.GAMES=G;
 })();
