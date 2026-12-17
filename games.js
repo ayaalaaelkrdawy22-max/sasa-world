@@ -421,5 +421,18 @@ G.missing=function(){
       else{sfx.no();say('لأ، فكّر تاني');b.style.opacity='.5';}});
   },3500);
 };
+/* ---------- simple adding with pictures ---------- */
+G.addup=function(){
+  setView('game');
+  const PAIRS=[[1,1],[1,2],[2,1],[2,2],[1,3],[3,1],[2,3],[3,2],[1,4],[4,1]];
+  const [a,b]=PICK('addup',PAIRS);const n=a+b;const it=PICK('addup_it',['🍎','🍌','⭐','🐟','🎈','🍪']);
+  const o=shuffle([n].concat(shuffle([2,3,4,5,6].filter(x=>x!==n)).slice(0,2)));
+  const grp=k=>`<span style="display:inline-flex;flex-wrap:wrap;gap:4px;max-width:min(30vw,260px);justify-content:center">${it.repeat(k).match(/./gu).join('')}</span>`;
+  const m=shell('اجمع',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${NUMW[a]} و${NUMW[b]}... يبقوا كام؟</span></div><div style="display:flex;align-items:center;justify-content:center;gap:18px;font-size:min(12vh,76px);line-height:1.1;padding:8px">${grp(a)}<b style="color:#2F7BE0">+</b>${grp(b)}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff6d8,#ffd27a);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(16vh,100px)/1.2 L;min-width:140px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  say(NUMW[a]+' و'+NUMW[b]+'، يبقوا كام؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[a]+' و'+NUMW[b]+' يبقوا '+NUMW[n]);NEXT(G.addup,3000);}
+    else{sfx.no();say('عِدّهم كلهم مع بعض');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
