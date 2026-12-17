@@ -402,5 +402,24 @@ G.numhear=function(){
     if(+b.dataset.v===n){b.style.transform='scale(1.1)';cheer('صح! ده رقم '+NUMW[n]);NEXT(G.numhear,2600);}
     else{sfx.no();say('ده رقم '+NUMW[+b.dataset.v]+'. دوّر على '+NUMW[n]);b.style.opacity='.5';}});
 };
+/* ---------- what's missing? (one of three disappears) ---------- */
+G.missing=function(){
+  setView('game');
+  const POOL=['🍎','🚗','⚽','🐱','🌟','🎈','🐟','🧸','🍌','🌷','🐶','🚲'];
+  const three=shuffle(POOL).slice(0,3);const gone=PICK('missing',[0,1,2]);
+  const NM={'🍎':'التفاحة','🚗':'العربية','⚽':'الكورة','🐱':'القطة','🌟':'النجمة','🎈':'البالونة','🐟':'السمكة','🧸':'الدبدوب','🍌':'الموزة','🌷':'الوردة','🐶':'الكلب','🚲':'العجلة'};
+  const m=shell('إيه اللي اختفى؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span id="ms">بص كويس واحفظهم!</span></div><div id="row" style="display:flex;gap:26px;justify-content:center;font-size:min(20vh,130px);line-height:1.2;padding:10px;min-height:min(24vh,160px)">${three.map((e,i)=>`<span data-i="${i}">${e}</span>`).join('')}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:10px;visibility:hidden"></div></div>`);
+  say('بص كويس واحفظهم!');
+  const opts=shuffle([three[gone]].concat(shuffle(POOL.filter(e=>!three.includes(e))).slice(0,2)));
+  setTimeout(()=>{if(!document.body.contains(m))return;
+    const sp=m.querySelector(`#row span[data-i="${gone}"]`);sp.style.visibility='hidden';
+    m.querySelector('#ms').textContent='إيه اللي اختفى؟';say('غمّض... واحد اختفى! إيه اللي اختفى؟');
+    const pl=m.querySelector('.play');pl.style.visibility='visible';
+    pl.innerHTML=opts.map(e=>`<button data-e="${e}" style="background:linear-gradient(#fff6d8,#ffd27a);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:8px 26px;font-size:min(14vh,90px);height:auto;flex:0 0 auto">${e}</button>`).join('');
+    pl.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      if(b.dataset.e===three[gone]){sp.style.visibility='visible';b.style.transform='scale(1.1)';cheer('صح! '+NM[three[gone]]+' هي اللي اختفت');NEXT(G.missing,2800);}
+      else{sfx.no();say('لأ، فكّر تاني');b.style.opacity='.5';}});
+  },3500);
+};
 window.GAMES=G;
 })();
