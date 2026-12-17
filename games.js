@@ -434,5 +434,16 @@ G.addup=function(){
     if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[a]+' و'+NUMW[b]+' يبقوا '+NUMW[n]);NEXT(G.addup,3000);}
     else{sfx.no();say('عِدّهم كلهم مع بعض');x.style.opacity='.5';}});
 };
+/* ---------- who eats what ---------- */
+G.eats=function(){
+  setView('game');
+  const A=[['🐰','الأرنب','🥕','الجزر'],['🐒','القرد','🍌','الموز'],['🐱','القطة','🐟','السمك'],['🐄','البقرة','🌾','البرسيم'],['🐝','النحلة','🌸','الورد'],['🐶','الكلب','🦴','العضمة'],['🐦','العصفور','🌻','اللب'],['🐭','الفار','🧀','الجبنة'],['🐼','الباندا','🎋','البامبو']];
+  const a=PICK('eats',A);const o=shuffle([a].concat(shuffle(A.filter(x=>x!==a)).slice(0,2)));
+  const m=shell('بياكل إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${a[1]} بياكل إيه؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${a[0]}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#f2ffe6,#b8ea8f);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 22px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${x[2]}</span>${x[3]}</button>`).join('')}</div></div>`);
+  say(a[1]+' بياكل إيه؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===a){b.style.transform='scale(1.08)';cheer('صح! '+a[1]+' بيحب '+a[3]);NEXT(G.eats,2800);}
+    else{sfx.no();say('لأ، '+x[3]+' بياكله '+x[1]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
