@@ -445,5 +445,18 @@ G.eats=function(){
     if(x===a){b.style.transform='scale(1.08)';cheer('صح! '+a[1]+' بيحب '+a[3]);NEXT(G.eats,2800);}
     else{sfx.no();say('لأ، '+x[3]+' بياكله '+x[1]);b.style.opacity='.5';}});
 };
+/* ---------- mixing colours ---------- */
+G.mix=function(){
+  setView('game');
+  const C={r:['#E8453C','الأحمر'],y:['#FFC928','الأصفر'],b:['#2F7BE0','الأزرق'],o:['#FF8A1F','البرتقاني'],g:['#3DBB6C','الأخضر'],p:['#9B6BFF','البنفسجي'],w:['#ffffff','الأبيض'],k:['#ff9ec7','البمبي']};
+  const M=[['r','y','o'],['b','y','g'],['r','b','p'],['r','w','k']];
+  const [a,b,c]=PICK('mix',M);const o=shuffle([c].concat(shuffle(['o','g','p','k'].filter(x=>x!==c)).slice(0,2)));
+  const dot=(k,sz)=>`<span style="display:inline-block;width:${sz};height:${sz};border-radius:50%;background:${C[k][0]};box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.15);vertical-align:middle;border:3px solid #fff"></span>`;
+  const m=shell('امزج الألوان',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${C[a][1]} و${C[b][1]}... يطلعوا إيه؟</span></div><div style="display:flex;align-items:center;justify-content:center;gap:18px;font:400 min(10vh,64px) L;color:#2F7BE0;padding:10px">${dot(a,'min(16vh,110px)')}+${dot(b,'min(16vh,110px)')}=<span style="font-size:min(14vh,90px)">❓</span></div><div class="play" style="display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:12px">${o.map(k=>`<button data-k="${k}" style="background:#fff;border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 20px;font-size:24px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a">${dot(k,'min(13vh,84px)')}<div>${C[k][1]}</div></button>`).join('')}</div></div>`);
+  say(C[a][1]+' و'+C[b][1]+'، لما نخلطهم يطلعوا لون إيه؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(x.dataset.k===c){x.style.transform='scale(1.1)';cheer('صح! '+C[a][1]+' و'+C[b][1]+' يطلعوا '+C[c][1]);NEXT(G.mix,3000);}
+    else{sfx.no();say('لأ، فكّر تاني');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

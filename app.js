@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=31;
+window.APP_VERSION=32;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -110,7 +110,8 @@ const TILES=[
  ['numhear','اسمع الرقم','linear-gradient(135deg,#7cc8ff,#9B6BFF)','🔊٥'],
  ['missing','إيه اللي اختفى؟','linear-gradient(135deg,#ffd27a,#3DBB6C)','🙈❓'],
  ['addup','اجمع','linear-gradient(135deg,#FFC928,#2F7BE0)','🍎➕'],
- ['eats','بياكل إيه؟','linear-gradient(135deg,#b8ea8f,#FFC928)','🐰🥕']
+ ['eats','بياكل إيه؟','linear-gradient(135deg,#b8ea8f,#FFC928)','🐰🥕'],
+ ['mix','امزج الألوان','linear-gradient(135deg,#E8453C,#FFC928,#2F7BE0)','🎨🖌️']
 ];
 function home(){
   view='home';
