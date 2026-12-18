@@ -458,5 +458,16 @@ G.mix=function(){
     if(x.dataset.k===c){x.style.transform='scale(1.1)';cheer('صح! '+C[a][1]+' و'+C[b][1]+' يطلعوا '+C[c][1]);NEXT(G.mix,3000);}
     else{sfx.no();say('لأ، فكّر تاني');x.style.opacity='.5';}});
 };
+/* ---------- how many legs? ---------- */
+G.legs=function(){
+  setView('game');
+  const A=[['🐔','الفرخة',2],['🦆','البطة',2],['🐦','العصفور',2],['🐧','البطريق',2],['🐶','الكلب',4],['🐱','القطة',4],['🐄','البقرة',4],['🐘','الفيل',4],['🐢','السلحفاة',4],['🐜','النملة',6],['🐝','النحلة',6],['🐞','الدعسوقة',6]];
+  const a=PICK('legs',A);const o=[2,4,6];
+  const m=shell('كام رجل؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>كام رجل عند ${a[1]}؟</span></div><div style="text-align:center;font-size:min(24vh,150px);line-height:1.1">${a[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff6d8,#ffb84d);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(16vh,100px)/1.2 L;min-width:140px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  say('كام رجل عند '+a[1]+'؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(+x.dataset.v===a[2]){x.style.transform='scale(1.1)';cheer('صح! '+(a[2]===2?'رجلين':NUMW[a[2]]+' رجلين')+' عند '+a[1]);NEXT(G.legs,2800);}
+    else{sfx.no();say('عِدّ الرجلين تاني');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

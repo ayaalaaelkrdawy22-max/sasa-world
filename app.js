@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=32;
+window.APP_VERSION=33;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -111,7 +111,8 @@ const TILES=[
  ['missing','إيه اللي اختفى؟','linear-gradient(135deg,#ffd27a,#3DBB6C)','🙈❓'],
  ['addup','اجمع','linear-gradient(135deg,#FFC928,#2F7BE0)','🍎➕'],
  ['eats','بياكل إيه؟','linear-gradient(135deg,#b8ea8f,#FFC928)','🐰🥕'],
- ['mix','امزج الألوان','linear-gradient(135deg,#E8453C,#FFC928,#2F7BE0)','🎨🖌️']
+ ['mix','امزج الألوان','linear-gradient(135deg,#E8453C,#FFC928,#2F7BE0)','🎨🖌️'],
+ ['legs','كام رجل؟','linear-gradient(135deg,#ffb84d,#3DBB6C)','🐔🐜']
 ];
 function home(){
   view='home';
