@@ -469,5 +469,17 @@ G.legs=function(){
     if(+x.dataset.v===a[2]){x.style.transform='scale(1.1)';cheer('صح! '+(a[2]===2?'رجلين':NUMW[a[2]]+' رجلين')+' عند '+a[1]);NEXT(G.legs,2800);}
     else{sfx.no();say('عِدّ الرجلين تاني');x.style.opacity='.5';}});
 };
+/* ---------- which is heavier? ---------- */
+G.heavy=function(){
+  setView('game');
+  const P2=[['🐘','الفيل','🐭','الفار'],['🚚','العربية النقل','🚲','العجلة'],['🍉','البطيخة','🍓','الفراولاية'],['🐄','البقرة','🐔','الفرخة'],['🪨','الصخرة','🪶','الريشة'],['🐻','الدب','🐰','الأرنب'],['🛏️','السرير','🧸','الدبدوب'],['🐋','الحوت','🐟','السمكة']];
+  const p=PICK('heavy',P2);const ask=PICK('heavy_q',['t','l']);
+  const o=shuffle([[p[0],p[1],'t'],[p[2],p[3],'l']]);const q=ask==='t'?'مين الأتقل؟':'مين الأخف؟';
+  const m=shell('تقيل ولا خفيف؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:18px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#ffffff,${ask==='t'?'#ffcf9e':'#d9f2ff'});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:28px;min-width:220px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(24vh,150px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q+' '+o[0][1]+' ولا '+o[1][1]+'؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x[2]===ask){b.style.transform='scale(1.08)';cheer('صح! '+x[1]+(ask==='t'?' أتقل':' أخف'));NEXT(G.heavy,2800);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
