@@ -492,5 +492,17 @@ G.give=function(){
     b.style.visibility='hidden';got++;sfx.pop();m.querySelector('#plate').insertAdjacentHTML('beforeend',`<span>${it[0]}</span>`);m.querySelector('#cnt').textContent=AR[got];say(NUMW[got]);
     if(got===n){done=true;setTimeout(()=>{cheer('شكراً يا صاصا! '+word+' بالظبط');NEXT(G.give,2800);},500);}});
 };
+/* ---------- which room does it belong to? ---------- */
+G.rooms=function(){
+  setView('game');
+  const RM=[['kit','🍳','المطبخ','linear-gradient(#fff3d6,#ffc46b)'],['bed','🛏️','أوضة النوم','linear-gradient(#efe6ff,#b59cff)'],['bath','🛁','الحمام','linear-gradient(#e6f7ff,#7cc8ff)']];
+  const IT=[['🍳','الطاسة','kit'],['🥄','المعلقة','kit'],['🍽️','الطبق','kit'],['🧊','التلج','kit'],['🛏️','المخدة','bed'],['🧸','الدبدوب','bed'],['🩲','البيجامة','bed'],['🧦','الشراب','bed'],['🪥','فرشة السنان','bath'],['🧼','الصابونة','bath'],['🧴','الشامبو','bath'],['🛁','البانيو','bath']];
+  const t=PICK('rooms',IT.filter(x=>x[0]!=='🛏️'&&x[0]!=='🛁'));
+  const m=shell('مكانها فين؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_a')}" alt=""><span>${t[1]}... مكانها فين؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:12px">${RM.map(r=>`<button data-k="${r[0]}" style="background:${r[3]};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 22px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${r[1]}</span>${r[2]}</button>`).join('')}</div></div>`);
+  say(t[1]+'... مكانها فين؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' مكانها '+RM.find(r=>r[0]===t[2])[2]);NEXT(G.rooms,2800);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
