@@ -504,5 +504,17 @@ G.rooms=function(){
     if(b.dataset.k===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' مكانها '+RM.find(r=>r[0]===t[2])[2]);NEXT(G.rooms,2800);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- where does it travel? land / sea / sky ---------- */
+G.travel=function(){
+  setView('game');
+  const W=[['land','🛣️','على الأرض','linear-gradient(#fff3d6,#d9b27a)'],['sea','🌊','في البحر','linear-gradient(#d9f2ff,#2F7BE0)'],['sky','☁️','في السما','linear-gradient(#ffffff,#9fd3ff)']];
+  const V=[['🚗','العربية','land'],['🚌','الأتوبيس','land'],['🚲','العجلة','land'],['🚂','القطر','land'],['🚑','الإسعاف','land'],['⛵','المركب الشراعي','sea'],['🚢','السفينة','sea'],['🛶','القارب','sea'],['✈️','الطيارة','sky'],['🚁','الهليكوبتر','sky'],['🎈','البالونة الطايرة','sky'],['🚀','الصاروخ','sky']];
+  const t=PICK('travel',V);
+  const m=shell('بيمشي فين؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${t[1]} بيمشي فين؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:12px">${W.map(w=>`<button data-k="${w[0]}" style="background:${w[3]};border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 22px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${w[1]}</span>${w[2]}</button>`).join('')}</div></div>`);
+  say(t[1]+' بيمشي فين؟');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بيمشي '+W.find(w=>w[0]===t[2])[2]);NEXT(G.travel,2800);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
