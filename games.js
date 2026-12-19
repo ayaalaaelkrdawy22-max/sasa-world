@@ -481,5 +481,16 @@ G.heavy=function(){
     if(x[2]===ask){b.style.transform='scale(1.08)';cheer('صح! '+x[1]+(ask==='t'?' أتقل':' أخف'));NEXT(G.heavy,2800);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- give Didi N things ---------- */
+G.give=function(){
+  setView('game');
+  const n=PICK('give',[1,2,3,4,5]);const it=PICK('give_it',[['🍎','تفاحة','تفاحات','تفاحتين'],['🍪','بسكوتة','بسكوتات','بسكوتتين'],['🍓','فراولاية','فراولايات','فراولايتين'],['🎈','بالونة','بالونات','بالونتين']]);
+  const word=n===1?(it[1]+' واحدة'):n===2?it[3]:NUMW[n]+' '+it[2];let got=0,done=false;
+  const m=shell('ادّي ديدي',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>ديدي عايزة ${word}</span></div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px" id="pool">${Array.from({length:7},(_,i)=>`<button data-i="${i}" style="font-size:min(12vh,76px);background:none;box-shadow:none;padding:4px;height:auto">${it[0]}</button>`).join('')}</div><div style="margin:8px auto;width:min(70vw,520px);min-height:min(16vh,110px);background:linear-gradient(#fff,#ffe2ef);border-radius:999px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:6px;font-size:min(10vh,64px)" id="plate"></div><div style="text-align:center;font:400 min(10vh,64px) L;color:#2F7BE0" id="cnt">٠</div></div>`);
+  say('ديدي عايزة '+word+'. دوس عليهم وحطهم في الطبق');
+  m.querySelectorAll('#pool button').forEach(b=>b.onclick=()=>{if(done)return;
+    b.style.visibility='hidden';got++;sfx.pop();m.querySelector('#plate').insertAdjacentHTML('beforeend',`<span>${it[0]}</span>`);m.querySelector('#cnt').textContent=AR[got];say(NUMW[got]);
+    if(got===n){done=true;setTimeout(()=>{cheer('شكراً يا صاصا! '+word+' بالظبط');NEXT(G.give,2800);},500);}});
+};
 window.GAMES=G;
 })();
