@@ -540,5 +540,17 @@ G.body=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+'، '+t[2]);NEXT(G.body,2800);}
     else{sfx.no();say('دي '+x[1]+'. '+x[2]);b.style.opacity='.5';}});
 };
+/* ---------- what number comes next? ---------- */
+G.nextnum=function(){
+  setView('game');
+  const st=PICK('nextnum',[1,2,3,4,5,6,7]);const seq=[st,st+1,st+2],ans=st+3;
+  const o=shuffle([ans].concat(shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==ans&&!seq.includes(x))).slice(0,2)));
+  const box=(v,q)=>`<span style="display:inline-flex;align-items:center;justify-content:center;width:min(16vh,100px);height:min(16vh,100px);border-radius:24px;background:${q?'#fff6d8':'#fff'};box-shadow:0 6px 0 rgba(0,0,0,.12);font:400 min(12vh,76px)/1 L;color:#2F7BE0;border:${q?'4px dashed #ffb84d':'none'}">${q?'؟':AR[v]}</span>`;
+  const m=shell('الرقم اللي بعده',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${NUMW[seq[0]]}، ${NUMW[seq[1]]}، ${NUMW[seq[2]]}... وبعدين؟</span></div><div style="display:flex;gap:14px;justify-content:center;padding:14px">${seq.map(v=>box(v)).join('')}${box(0,1)}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#e6f7ff,#7cc8ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(14vh,90px)/1.2 L;min-width:130px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  say(NUMW[seq[0]]+'، '+NUMW[seq[1]]+'، '+NUMW[seq[2]]+'... وبعدين؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(+x.dataset.v===ans){x.style.transform='scale(1.1)';cheer('صح! بعد '+NUMW[seq[2]]+' ييجي '+NUMW[ans]);NEXT(G.nextnum,2800);}
+    else{sfx.no();say('عِدّ تاني من الأول');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=39;
+window.APP_VERSION=40;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -118,7 +118,8 @@ const TILES=[
  ['rooms','مكانها فين؟','linear-gradient(135deg,#ffc46b,#b59cff,#7cc8ff)','🛏️🍳'],
  ['travel','بيمشي فين؟','linear-gradient(135deg,#d9b27a,#2F7BE0,#9fd3ff)','🚗⛵✈️'],
  ['sortcol','حطها في لونها','linear-gradient(135deg,#E8453C,#FFC928,#3DBB6C,#2F7BE0)','🧺🍎'],
- ['body','جسمي','linear-gradient(135deg,#ffe1c7,#ff8fa3)','👁️✋']
+ ['body','جسمي','linear-gradient(135deg,#ffe1c7,#ff8fa3)','👁️✋'],
+ ['nextnum','الرقم اللي بعده','linear-gradient(135deg,#7cc8ff,#ffb84d)','١٢٣؟']
 ];
 function home(){
   view='home';
