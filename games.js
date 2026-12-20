@@ -528,5 +528,17 @@ G.sortcol=function(){
     if(x.dataset.k===t[2]){x.style.transform='scale(1.1)';cheer('صح! '+t[1]+' لونها '+B.find(b=>b[0]===t[2])[2]);NEXT(G.sortcol,2800);}
     else{sfx.no();say('لأ، بص على اللون تاني');x.style.opacity='.5';}});
 };
+/* ---------- body parts ---------- */
+G.body=function(){
+  setView('game');
+  const BP=[['👁️','العين','بنشوف بيها'],['👂','الودن','بنسمع بيها'],['👃','المناخير','بنشم بيها'],['👄','البُق','بناكل ونتكلم بيه'],['✋','الإيد','بنمسك بيها'],['🦶','الرجل','بنمشي بيها'],['🦷','السنان','بنمضغ بيها']];
+  const t=PICK('body',BP);const o=shuffle([t].concat(shuffle(BP.filter(x=>x!==t)).slice(0,2)));
+  const asks=PICK('body_q',[0,1]);const q=asks?('إحنا '+t[2]+'. دي إيه؟'):('فين '+t[1]+'؟');
+  const m=shell('جسمي',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#ffe1c7);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(20vh,130px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+'، '+t[2]);NEXT(G.body,2800);}
+    else{sfx.no();say('دي '+x[1]+'. '+x[2]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
