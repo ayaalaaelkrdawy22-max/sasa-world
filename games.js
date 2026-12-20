@@ -516,5 +516,17 @@ G.travel=function(){
     if(b.dataset.k===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بيمشي '+W.find(w=>w[0]===t[2])[2]);NEXT(G.travel,2800);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- sort by colour into baskets ---------- */
+G.sortcol=function(){
+  setView('game');
+  const B=[['r','#E8453C','الأحمر'],['y','#FFC928','الأصفر'],['g','#3DBB6C','الأخضر'],['b','#2F7BE0','الأزرق']];
+  const IT=[['🍎','التفاحة','r'],['🍓','الفراولاية','r'],['🚒','عربية المطافي','r'],['🍌','الموزة','y'],['🌻','عباد الشمس','y'],['🐥','الكتكوت','y'],['🥒','الخيارة','g'],['🐸','الضفدعة','g'],['🍀','ورقة الشجر','g'],['🐳','الحوت','b'],['💙','القلب الأزرق','b'],['🫐','التوت','b']];
+  const t=PICK('sortcol',IT);
+  const m=shell('حطها في لونها',`<div class="panel"><div class="prompt"><img src="${IMG('didi_c')}" alt=""><span>${t[1]}... نحطها في أنهي سلة؟</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1">${t[0]}</div><div class="play" style="display:flex;gap:16px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-k="${b[0]}" style="background:${b[1]};border-radius:28px 28px 44px 44px;box-shadow:0 7px 0 rgba(0,0,0,.2);padding:12px 18px;font-size:24px;min-width:130px;height:auto;flex:0 0 auto;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35)"><span style="display:block;font-size:min(12vh,76px);line-height:1.1">🧺</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(t[1]+'، نحطها في أنهي سلة؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(x.dataset.k===t[2]){x.style.transform='scale(1.1)';cheer('صح! '+t[1]+' لونها '+B.find(b=>b[0]===t[2])[2]);NEXT(G.sortcol,2800);}
+    else{sfx.no();say('لأ، بص على اللون تاني');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
