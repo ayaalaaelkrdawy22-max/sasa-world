@@ -576,5 +576,18 @@ G.tools=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! بـ'+t[1]+' '+t[2]);NEXT(G.tools,2800);}
     else{sfx.no();say('ده '+x[1]+'، بيه '+x[2]);b.style.opacity='.5';}});
 };
+/* ---------- dice dots: how many? ---------- */
+G.dice=function(){
+  setView('game');
+  const n=PICK('dice',[1,2,3,4,5,6]);
+  const L={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];
+  const face=`<div style="position:relative;width:min(34vh,220px);height:min(34vh,220px);background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.15);margin:8px auto">${L.map(i=>`<i style="position:absolute;left:${[22,50,78][i%3]}%;top:${[22,50,78][Math.floor(i/3)]}%;width:19%;height:19%;transform:translate(-50%,-50%);border-radius:50%;background:#E8453C"></i>`).join('')}</div>`;
+  const o=shuffle([n].concat(shuffle([1,2,3,4,5,6].filter(x=>x!==n)).slice(0,2)));
+  const m=shell('الزهر',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>الزهر فيه كام نقطة؟</span></div>${face}<div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff3f0,#ffb3a8);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(14vh,90px)/1.2 L;min-width:130px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  say('الزهر فيه كام نقطة؟');
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[n]);NEXT(G.dice,2800);}
+    else{sfx.no();say('عُدّ النقط تاني');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
