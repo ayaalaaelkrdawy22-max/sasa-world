@@ -552,5 +552,17 @@ G.nextnum=function(){
     if(+x.dataset.v===ans){x.style.transform='scale(1.1)';cheer('صح! بعد '+NUMW[seq[2]]+' ييجي '+NUMW[ans]);NEXT(G.nextnum,2800);}
     else{sfx.no();say('عِدّ تاني من الأول');x.style.opacity='.5';}});
 };
+/* ---------- where does the animal live? ---------- */
+G.homes=function(){
+  setView('game');
+  const HM=[['🐟','السمكة','🌊','البحر'],['🐦','العصفورة','🪺','العش'],['🐒','القرد','🌳','الشجرة'],['🐪','الجمل','🏜️','الصحرا'],['🐧','البطريق','🧊','التلج'],['🐄','البقرة','🏡','المزرعة'],['🐝','النحلة','🌻','الورد']];
+  const t=PICK('homes',HM);const o=shuffle([t].concat(shuffle(HM.filter(x=>x!==t)).slice(0,2)));
+  const q=t[1]+' بتعيش فين؟';
+  const m=shell('بيت مين؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,150px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#d8f5e0);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 26px;font-size:26px;min-width:160px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(16vh,110px);line-height:1.1">${x[2]}</span>${x[3]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بتعيش في '+t[3]);NEXT(G.homes,2800);}
+    else{sfx.no();say('لأ، دي '+x[3]+'. '+t[1]+' بتعيش فين؟');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
