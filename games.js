@@ -564,5 +564,17 @@ G.homes=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بتعيش في '+t[3]);NEXT(G.homes,2800);}
     else{sfx.no();say('لأ، دي '+x[3]+'. '+t[1]+' بتعيش فين؟');b.style.opacity='.5';}});
 };
+/* ---------- which tool do we use? ---------- */
+G.tools=function(){
+  setView('game');
+  const TL=[['✂️','المقص','نقص الورق'],['✏️','القلم','نكتب ونرسم'],['🥄','المعلقة','ناكل الشوربة'],['🪥','فرشة السنان','نغسل سناننا'],['🧹','المقشة','نكنس الأرض'],['🔑','المفتاح','نفتح الباب'],['☂️','الشمسية','نستخبى من المطر'],['🧽','السفنجة','نغسل الأطباق']];
+  const t=PICK('tools',TL);const o=shuffle([t].concat(shuffle(TL.filter(x=>x!==t)).slice(0,2)));
+  const q='عايزين '+t[2]+'. نستعمل إيه؟';
+  const m=shell('نستعمل إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#ffe9b0);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(20vh,130px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! بـ'+t[1]+' '+t[2]);NEXT(G.tools,2800);}
+    else{sfx.no();say('ده '+x[1]+'، بيه '+x[2]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
