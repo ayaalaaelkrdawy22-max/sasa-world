@@ -615,5 +615,21 @@ G.float=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(t[2]?' خفيفة وبتطفو':' تقيلة وبتغطس'));NEXT(G.float,2800);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- above / below / next to ---------- */
+G.updown=function(){
+  setView('game');
+  const OB=[['⚽','الكورة'],['🐱','القطة'],['🧸','الدبدوب'],['🐦','العصفورة']];
+  const pos=PICK('updown',[['فوق',0],['تحت',1],['جنب',2]]);const ob=PICK('updown_o',OB);
+  const scene=k=>{const S='line-height:1;position:absolute;';const box=`<span style="${S}font-size:min(16vh,100px);left:40%;top:56%;transform:translate(-50%,-50%)">🪑</span>`;
+    const p=[`font-size:min(9vh,56px);left:40%;top:3%;transform:translateX(-50%)`,`font-size:min(6vh,38px);left:40%;top:70%;transform:translateX(-50%)`,`font-size:min(9vh,56px);left:86%;top:56%;transform:translate(-50%,-50%)`][k];
+    return `<div style="position:relative;width:min(38vh,230px);height:min(38vh,230px);background:#fff;border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.12)">${box}<span style="${S}${p}">${ob[0]}</span></div>`;};
+  const q=ob[1]+' '+pos[0]+' الكرسي... فين؟';
+  const o=shuffle([0,1,2]);
+  const m=shell('فوق ولا تحت',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:20px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map(k=>`<button data-k="${k}" style="background:linear-gradient(#e6f7ff,#b8e2ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px;height:auto;flex:0 0 auto">${scene(k)}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+    if(k===pos[1]){b.style.transform='scale(1.08)';cheer('صح! '+ob[1]+' '+pos[0]+' الكرسي');NEXT(G.updown,2800);}
+    else{sfx.no();say('دي '+['فوق','تحت','جنب'][k]+' الكرسي');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
