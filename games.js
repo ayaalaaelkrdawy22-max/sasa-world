@@ -603,5 +603,17 @@ G.fast=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(askFast?' أسرع':' أبطأ'));NEXT(G.fast,2800);}
     else{sfx.no();say(askFast?'لأ، '+x[1]+' أبطأ':'لأ، '+x[1]+' أسرع');b.style.opacity='.5';}});
 };
+/* ---------- sink or float? ---------- */
+G.float=function(){
+  setView('game');
+  const IT=[['🦆','البطة',1],['🪨','الحجر',0],['⚽','الكورة',1],['🔑','المفتاح',0],['🍃','الورقة',1],['🪙','العملة',0],['🔨','الشاكوش',0],['🛶','المركب',1],['🥄','المعلقة',0]];
+  const t=PICK('float',IT);const q=t[1]+' في المية... تطفو ولا تغطس؟';
+  const B=[[1,'🛟','تطفو','#d6f5ff,#7cc8ff'],[0,'⚓','تغطس','#e8e2ff,#a99bff']];
+  const m=shell('تطفو ولا تغطس؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 30px;font-size:30px;min-width:190px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(t[2]?' خفيفة وبتطفو':' تقيلة وبتغطس'));NEXT(G.float,2800);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
