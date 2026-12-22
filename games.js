@@ -589,5 +589,19 @@ G.dice=function(){
     if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[n]);NEXT(G.dice,2800);}
     else{sfx.no();say('عُدّ النقط تاني');x.style.opacity='.5';}});
 };
+/* ---------- who is faster / slower? ---------- */
+G.fast=function(){
+  setView('game');
+  const SP=[['🐌','الحلزونة',1],['🐢','السلحفاية',2],['🚶','الماشي',3],['🐇','الأرنب',5],['🐎','الحصان',6],['🚗','العربية',7],['🐆','الفهد',8],['✈️','الطيارة',9],['🚀','الصاروخ',10]];
+  const pair=PICK('fast',[[0,4],[1,6],[2,8],[1,3],[0,7],[3,5],[2,6],[4,7],[1,5],[0,8],[3,6]]).map(i=>SP[i]);
+  const askFast=PICK('fast_q',[1,0]);const o=shuffle(pair.slice());
+  const t=askFast?(pair[0][2]>pair[1][2]?pair[0]:pair[1]):(pair[0][2]<pair[1][2]?pair[0]:pair[1]);
+  const q=askFast?'مين أسرع؟':'مين أبطأ؟';
+  const m=shell('سريع ولا بطيء',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#d6ecff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 30px;font-size:28px;min-width:200px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(24vh,150px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(askFast?' أسرع':' أبطأ'));NEXT(G.fast,2800);}
+    else{sfx.no();say(askFast?'لأ، '+x[1]+' أبطأ':'لأ، '+x[1]+' أسرع');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
