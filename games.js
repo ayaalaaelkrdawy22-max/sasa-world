@@ -655,5 +655,18 @@ G.moves=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' '+['بيطير في السما','بيعوم في المية','بيمشي على الأرض'][t[2]]);NEXT(G.moves,2800);}
     else{sfx.no();say('فكّر تاني. '+q);b.style.opacity='.5';}});
 };
+/* ---------- what shape is it? ---------- */
+G.shapeof=function(){
+  setView('game');
+  const IT=[['⚽','الكورة',0],['🍩','الدونات',0],['🕐','الساعة',0],['🍪','البسكوتة',0],['🍕','حتة البيتزا',1],['📐','المسطرة المثلثة',1],['⛺','الخيمة',1],['🎁','الهدية',2],['🧊','مكعب التلج',2]];
+  const t=PICK('shapeof',IT);const q=t[1]+' شكلها إيه؟';
+  const SH=[[0,'<span style="display:block;width:min(13vh,84px);height:min(13vh,84px);border-radius:50%;background:#2F7BE0;margin:auto"></span>','دايرة'],[1,'<span style="display:block;width:0;height:0;border-left:min(7vh,46px) solid transparent;border-right:min(7vh,46px) solid transparent;border-bottom:min(12vh,80px) solid #E8453C;margin:auto"></span>','مثلث'],[2,'<span style="display:block;width:min(12vh,78px);height:min(12vh,78px);background:#3DBB6C;border-radius:8px;margin:auto"></span>','مربع']];
+  const o=shuffle(SH.slice());
+  const m=shell('شكلها إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(s=>`<button data-v="${s[0]}" style="background:linear-gradient(#fff,#eef3ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:16px 26px 10px;font-size:28px;min-width:160px;height:auto;flex:0 0 auto;color:#14304a">${s[1]}<span style="display:block;margin-top:8px">${s[2]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' شكلها '+SH[t[2]][2]);NEXT(G.shapeof,2800);}
+    else{sfx.no();say('ده '+SH[+b.dataset.v][2]+'. بص تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
