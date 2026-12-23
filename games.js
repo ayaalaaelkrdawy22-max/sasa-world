@@ -643,5 +643,17 @@ G.healthy=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' صحي وبيقوّينا':'صح! '+t[1]+' حتة صغيرة بس');NEXT(G.healthy,2800);}
     else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- fly, swim or walk? ---------- */
+G.moves=function(){
+  setView('game');
+  const AN=[['🦅','النسر',0],['🦋','الفراشة',0],['🐦','العصفورة',0],['🐝','النحلة',0],['🐟','السمكة',1],['🐬','الدلفين',1],['🐙','الأخطبوط',1],['🐳','الحوت',1],['🐘','الفيل',2],['🐄','البقرة',2],['🦒','الزرافة',2],['🐕','الكلب',2]];
+  const t=PICK('moves',AN);const q=t[1]+' بيتحرك إزاي؟';
+  const B=[[0,'🪽','بيطير','#e6f7ff,#9fd8ff'],[1,'🌊','بيعوم','#dff4ff,#7cb8ff'],[2,'🦶','بيمشي','#fff3dc,#ffd08a']];
+  const m=shell('بيطير ولا بيعوم؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 24px;font-size:28px;min-width:160px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' '+['بيطير في السما','بيعوم في المية','بيمشي على الأرض'][t[2]]);NEXT(G.moves,2800);}
+    else{sfx.no();say('فكّر تاني. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
