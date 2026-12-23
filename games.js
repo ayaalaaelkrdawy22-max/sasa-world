@@ -631,5 +631,17 @@ G.updown=function(){
     if(k===pos[1]){b.style.transform='scale(1.08)';cheer('صح! '+ob[1]+' '+pos[0]+' الكرسي');NEXT(G.updown,2800);}
     else{sfx.no();say('دي '+['فوق','تحت','جنب'][k]+' الكرسي');b.style.opacity='.5';}});
 };
+/* ---------- healthy or not? ---------- */
+G.healthy=function(){
+  setView('game');
+  const FD=[['🥕','الجزر',1],['🍎','التفاحة',1],['🥦','البروكلي',1],['🥛','اللبن',1],['🍌','الموزة',1],['🥚','البيضة',1],['💧','المية',1],['🍭','المصاصة',0],['🍟','البطاطس المحمرة',0],['🥤','الحاجة الساقعة',0],['🍬','البونبون',0],['🍩','الدونات',0]];
+  const t=PICK('healthy',FD);const q=t[1]+'... أكل صحي ولا قليل منه بس؟';
+  const B=[[1,'💪','صحي، ناكل منه كتير','#dff7e4,#7ee0a0'],[0,'🤏','قليل منه بس','#fff0dc,#ffc27a']];
+  const m=shell('صحي ولا لأ؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 26px;font-size:24px;min-width:190px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' صحي وبيقوّينا':'صح! '+t[1]+' حتة صغيرة بس');NEXT(G.healthy,2800);}
+    else{sfx.no();say('فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

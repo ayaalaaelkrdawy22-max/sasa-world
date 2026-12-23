@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=46;
+window.APP_VERSION=47;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -125,7 +125,8 @@ const TILES=[
  ['dice','الزهر','linear-gradient(135deg,#ff8f7a,#ffd166)','🎲'],
  ['fast','سريع ولا بطيء','linear-gradient(135deg,#7cc8ff,#7ee0a0)','🐆🐢'],
  ['float','تطفو ولا تغطس؟','linear-gradient(135deg,#7cc8ff,#a99bff)','🦆⚓'],
- ['updown','فوق ولا تحت','linear-gradient(135deg,#ffd166,#7cc8ff)','⬆️⬇️']
+ ['updown','فوق ولا تحت','linear-gradient(135deg,#ffd166,#7cc8ff)','⬆️⬇️'],
+ ['healthy','صحي ولا لأ؟','linear-gradient(135deg,#7ee0a0,#ffc27a)','🥕🍭']
 ];
 function home(){
   view='home';
