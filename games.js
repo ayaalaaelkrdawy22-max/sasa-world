@@ -668,5 +668,19 @@ G.shapeof=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' شكلها '+SH[t[2]][2]);NEXT(G.shapeof,2800);}
     else{sfx.no();say('ده '+SH[+b.dataset.v][2]+'. بص تاني');b.style.opacity='.5';}});
 };
+/* ---------- longest / shortest ---------- */
+G.long=function(){
+  setView('game');
+  const C2=['#E8453C','#2F7BE0','#3DBB6C','#FFB020','#9B6BFF'];
+  const L=shuffle(PICK('long',[[30,60,90],[40,70,95],[25,55,85],[35,65,100],[20,50,80]]).slice());
+  const askLong=PICK('long_q',[1,0]);const win=L.indexOf(askLong?Math.max(...L):Math.min(...L));
+  const q=askLong?'أنهي قلم أطول؟':'أنهي قلم أقصر؟';const cs=shuffle(C2.slice()).slice(0,3);
+  const pen=(w,c)=>`<span style="display:flex;align-items:center;width:${w}%;height:min(7vh,44px);margin:0 auto 0 0"><span style="flex:1;height:100%;background:${c};border-radius:10px 0 0 10px"></span><span style="width:0;height:0;border-top:min(3.5vh,22px) solid transparent;border-bottom:min(3.5vh,22px) solid transparent;border-left:min(5vh,32px) solid #f2c48d"></span></span>`;
+  const m=shell('أطول ولا أقصر',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;flex-direction:column;gap:16px;align-items:stretch;padding:18px 6%">${L.map((w,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#eef3ff);border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.14);padding:14px 18px;height:auto;flex:0 0 auto;direction:ltr">${pen(w,cs[i])}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===win){b.style.transform='scale(1.04)';cheer(askLong?'صح! ده الأطول':'صح! ده الأقصر');NEXT(G.long,2800);}
+    else{sfx.no();say('بص كويس. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
