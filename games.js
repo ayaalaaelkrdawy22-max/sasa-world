@@ -682,5 +682,17 @@ G.long=function(){
     if(+b.dataset.i===win){b.style.transform='scale(1.04)';cheer(askLong?'صح! ده الأطول':'صح! ده الأقصر');NEXT(G.long,2800);}
     else{sfx.no();say('بص كويس. '+q);b.style.opacity='.5';}});
 };
+/* ---------- living or not? ---------- */
+G.alive=function(){
+  setView('game');
+  const IT=[['🐶','الكلب',1],['🌳','الشجرة',1],['🐟','السمكة',1],['🐥','الكتكوت',1],['🌻','الوردة',1],['🐢','السلحفاية',1],['🪨','الحجر',0],['🚗','العربية',0],['🪑','الكرسي',0],['⚽','الكورة',0],['🧸','الدبدوب',0],['📺','التليفزيون',0]];
+  const t=PICK('alive',IT);const q=t[1]+'... حي ولا مش حي؟';
+  const B=[[1,'🌱','حي، بيكبر','#dff7e4,#7ee0a0'],[0,'🪨','مش حي','#eceff3,#c3ccd8']];
+  const m=shell('حي ولا مش حي؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 26px;font-size:26px;min-width:190px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' حي، بياكل ويشرب ويكبر':'صح! '+t[1]+' مش حي، ما بياكلش ولا بيكبر');NEXT(G.alive,3000);}
+    else{sfx.no();say('فكّر: هو بياكل ويكبر؟');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
