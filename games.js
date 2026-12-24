@@ -694,5 +694,17 @@ G.alive=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' حي، بياكل ويشرب ويكبر':'صح! '+t[1]+' مش حي، ما بياكلش ولا بيكبر');NEXT(G.alive,3000);}
     else{sfx.no();say('فكّر: هو بياكل ويكبر؟');b.style.opacity='.5';}});
 };
+/* ---------- weather words ---------- */
+G.weather=function(){
+  setView('game');
+  const W=[['☀️','الشمس','الجو مشمس'],['🌧️','المطر','الدنيا بتمطر'],['❄️','التلج','الجو ساقع وفي تلج'],['💨','الهوا','في هوا جامد'],['⛈️','الرعد','في رعد وبرق'],['🌈','قوس قزح','طلع قوس قزح'],['☁️','السحاب','الدنيا مغيّمة']];
+  const t=PICK('weather',W);const o=shuffle([t].concat(shuffle(W.filter(x=>x!==t)).slice(0,2)));
+  const q='فين '+t[1]+'؟';
+  const m=shell('الجو',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#e9f6ff,#bfe3ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:16px 26px;min-width:170px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(22vh,140px);line-height:1.1">${x[0]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[2]);NEXT(G.weather,2800);}
+    else{sfx.no();say('ده '+x[1]+'. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
