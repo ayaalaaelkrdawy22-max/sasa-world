@@ -706,5 +706,18 @@ G.weather=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[2]);NEXT(G.weather,2800);}
     else{sfx.no();say('ده '+x[1]+'. '+q);b.style.opacity='.5';}});
 };
+/* ---------- which one has wheels? ---------- */
+G.wheels=function(){
+  setView('game');
+  const YES=[['🚲','العجلة'],['🚗','العربية'],['🚌','الأتوبيس'],['🛴','السكوتر'],['🚜','الجرار'],['🛒','عربية السوبر ماركت'],['🚂','القطر']];
+  const NO=[['🐴','الحصان'],['🪑','الكرسي'],['⛵','المركب'],['🦆','البطة'],['🛏️','السرير'],['🐘','الفيل'],['🎈','البلونة'],['🌳','الشجرة']];
+  const t=PICK('wheels',YES);const o=shuffle([t].concat(shuffle(NO.slice()).slice(0,2)));
+  const q='مين فيهم عنده عجل؟';
+  const m=shell('مين عنده عجل؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#ffe9c4);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(20vh,130px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' عنده عجل بيلف');NEXT(G.wheels,2800);}
+    else{sfx.no();say(x[1]+' ما عندوش عجل');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
