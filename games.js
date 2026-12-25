@@ -730,5 +730,17 @@ G.starts=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[0]+'... '+t[1]);NEXT(G.starts,2800);}
     else{sfx.no();say('ده '+x[1]+'، بيبدأ بحرف '+LNAME[x[0]]);b.style.opacity='.5';}});
 };
+/* ---------- first / second / third ---------- */
+G.ordinal=function(){
+  setView('game');
+  const AN=[['🐶','الكلب'],['🐱','القطة'],['🐰','الأرنب'],['🐻','الدب'],['🐸','الضفدعة'],['🦁','الأسد'],['🐧','البطريق'],['🐵','القرد']];
+  const row=shuffle(AN.slice()).slice(0,3);const k=PICK('ordinal',[0,1,2]);
+  const ON=['الأول','التاني','التالت'];const q='مين '+ON[k]+' في الطابور؟';
+  const m=shell('الأول والتاني',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${row.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 22px;min-width:150px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(5vh,28px);line-height:1.3;min-height:1.3em;margin-bottom:6px;color:#2F7BE0">${i===0?'🏁 البداية':''}</span><span style="display:block;font-size:min(18vh,116px);line-height:1.1">${x[0]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(i===k){b.style.transform='scale(1.08)';cheer('صح! '+row[k][1]+' هو '+ON[k]);NEXT(G.ordinal,2800);}
+    else{sfx.no();say('ده '+ON[i]+'. عِدّ من البداية');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
