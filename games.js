@@ -719,5 +719,16 @@ G.wheels=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' عنده عجل بيلف');NEXT(G.wheels,2800);}
     else{sfx.no();say(x[1]+' ما عندوش عجل');b.style.opacity='.5';}});
 };
+/* ---------- which picture starts with this letter? ---------- */
+G.starts=function(){
+  setView('game');
+  const t=PICK('starts',LET);const o=shuffle([t].concat(shuffle(LET.filter(x=>x!==t)).slice(0,2)));
+  const q='أنهي صورة بتبدأ بحرف '+LNAME[t[0]]+'؟';
+  const m=shell('بيبدأ بالحرف',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font:400 min(20vh,130px)/1.1 L;color:#9B6BFF;padding:4px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#efe6ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px 26px;min-width:160px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(17vh,110px);line-height:1.1">${x[2]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[0]+'... '+t[1]);NEXT(G.starts,2800);}
+    else{sfx.no();say('ده '+x[1]+'، بيبدأ بحرف '+LNAME[x[0]]);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
