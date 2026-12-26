@@ -770,5 +770,17 @@ G.sizeorder=function(){
       if(next===3){cheer('برافو! من الصغير للكبير');NEXT(G.sizeorder,2800);}}
     else{sfx.no();say(next===0?'دوّر على الأصغر':'دوّر على اللي أكبر منه شوية');}});
 };
+/* ---------- open or closed? ---------- */
+G.openclose=function(){
+  setView('game');
+  const IT=[['📖','الكتاب',1],['📕','الكتاب',0],['🔓','القفل',1],['🔒','القفل',0],['☂️','الشمسية',1],['🌂','الشمسية',0],['😮','البُق',1],['🤐','البُق',0],['📬','صندوق البريد',1],['📪','صندوق البريد',0]];
+  const t=PICK('openclose',IT);const q=t[1]+'... مفتوح ولا مقفول؟';
+  const B=[[1,'👐','مفتوح','#dff7e4,#7ee0a0'],[0,'✊','مقفول','#ffe6e3,#ff9e8f']];
+  const m=shell('مفتوح ولا مقفول؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 30px;font-size:30px;min-width:180px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(12vh,76px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(t[2]?' مفتوح':' مقفول'));NEXT(G.openclose,2600);}
+    else{sfx.no();say('بص تاني كويس');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

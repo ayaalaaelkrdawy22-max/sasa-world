@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=57;
+window.APP_VERSION=58;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -136,7 +136,8 @@ const TILES=[
  ['starts','بيبدأ بالحرف','linear-gradient(135deg,#c28bff,#ffd166)','ب🦆'],
  ['ordinal','الأول والتاني','linear-gradient(135deg,#7cc8ff,#ffd166)','🥇🥈'],
  ['takeaway','فضل كام؟','linear-gradient(135deg,#ffc27a,#ff8fb8)','🍎➖'],
- ['sizeorder','من الصغير للكبير','linear-gradient(135deg,#7ee0a0,#ffd166)','🐥🐔']
+ ['sizeorder','من الصغير للكبير','linear-gradient(135deg,#7ee0a0,#ffd166)','🐥🐔'],
+ ['openclose','مفتوح ولا مقفول؟','linear-gradient(135deg,#7ee0a0,#ff9e8f)','📖📕']
 ];
 function home(){
   view='home';
