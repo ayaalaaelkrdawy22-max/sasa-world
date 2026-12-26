@@ -756,5 +756,19 @@ G.takeaway=function(){
     if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! فضل '+NUMW[n]);NEXT(G.takeaway,2800);}
     else{sfx.no();say('عِدّ اللي من غير علامة');x.style.opacity='.5';}});
 };
+/* ---------- tap from smallest to biggest ---------- */
+G.sizeorder=function(){
+  setView('game');
+  const it=PICK('sizeorder',['🐻','🍎','⭐','🐟','🎈','🌻','🚗','🐥']);
+  const SZ=[[0,'min(9vh,56px)'],[1,'min(15vh,96px)'],[2,'min(22vh,140px)']];
+  const o=shuffle(SZ.slice());let next=0;
+  const q='دوس من الصغير للكبير';
+  const m=shell('من الصغير للكبير',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map(s=>`<button data-k="${s[0]}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:8px;width:min(26vh,170px);height:min(30vh,190px);flex:0 0 auto;position:relative;display:flex;align-items:flex-end;justify-content:center"><span style="display:block;font-size:${s[1]};line-height:1.1">${it}</span><b class="n" style="position:absolute;top:-14px;right:-10px;background:#3DBB6C;color:#fff;border-radius:50%;width:44px;height:44px;line-height:44px;font-size:26px;display:none"></b></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(b.dataset.done)return;
+    if(k===next){b.dataset.done=1;const n=b.querySelector('.n');n.textContent=AR[next+1];n.style.display='block';sfx.pop();say(['الصغير','اللي بعده','الكبير'][next]);next++;
+      if(next===3){cheer('برافو! من الصغير للكبير');NEXT(G.sizeorder,2800);}}
+    else{sfx.no();say(next===0?'دوّر على الأصغر':'دوّر على اللي أكبر منه شوية');}});
+};
 window.GAMES=G;
 })();
