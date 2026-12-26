@@ -742,5 +742,19 @@ G.ordinal=function(){
     if(i===k){b.style.transform='scale(1.08)';cheer('صح! '+row[k][1]+' هو '+ON[k]);NEXT(G.ordinal,2800);}
     else{sfx.no();say('ده '+ON[i]+'. عِدّ من البداية');b.style.opacity='.5';}});
 };
+/* ---------- take away: how many are left? ---------- */
+G.takeaway=function(){
+  setView('game');
+  const [a,b]=PICK('takeaway',[[2,1],[3,1],[3,2],[4,1],[4,2],[4,3],[5,1],[5,2],[5,3],[5,4]]);const n=a-b;
+  const it=PICK('takeaway_it',['🍎','🍌','🍪','🍓','🧁','🍊']);
+  const o=shuffle([n].concat(shuffle([0,1,2,3,4].filter(x=>x!==n)).slice(0,2)));
+  const items=Array.from({length:a},(_,i)=>`<span style="position:relative;display:inline-block;${i>=n?'opacity:.35':''}">${it}${i>=n?'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#E8453C;font-size:.9em">✖</span>':''}</span>`).join('');
+  const q='كان في '+NUMW[a]+'، ديدي كلت '+NUMW[b]+'... فضل كام؟';
+  const m=shell('فضل كام؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:min(13vh,84px);line-height:1.1;padding:10px">${items}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff3e0,#ffc27a);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:6px 30px;font:400 min(14vh,90px)/1.2 L;min-width:130px;height:auto;flex:0 0 auto;color:#14304a">${AR[v]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{
+    if(+x.dataset.v===n){x.style.transform='scale(1.1)';cheer('صح! فضل '+NUMW[n]);NEXT(G.takeaway,2800);}
+    else{sfx.no();say('عِدّ اللي من غير علامة');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
