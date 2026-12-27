@@ -813,5 +813,18 @@ G.bignum=function(){
     if(v===big){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[big]+' أكبر من '+NUMW[a+b-big]);NEXT(G.bignum,2800);}
     else{sfx.no();say(NUMW[v]+' أصغر. عِدّ النقط');x.style.opacity='.5';}});
 };
+/* ---------- what colour is it? ---------- */
+G.whatcolor=function(){
+  setView('game');
+  const IT=[['🍌','الموزة','#FFC928'],['🍓','الفراولة','#E8453C'],['🥒','الخيارة','#3DBB6C'],['🍊','البرتقانة','#FF8A1F'],['🍆','الباذنجانة','#9B6BFF'],['🐸','الضفدعة','#3DBB6C'],['🐷','الخنزير الصغير','#FF6FA8'],['🌻','عباد الشمس','#FFC928'],['🍅','الطماطماية','#E8453C'],['🥕','الجزراية','#FF8A1F'],['🌸','الوردة','#FF6FA8'],['🐻','الدبدوب','#8a5a3c'],['💧','نقطة المية','#2F7BE0'],['🍇','العنب','#9B6BFF']];
+  const t=PICK('whatcolor',IT.filter(x=>x[0]!=='🐷'));const right=COLS.find(c=>c[0]===t[2]);
+  const o=shuffle([right].concat(shuffle(COLS.filter(c=>c[0]!==t[2])).slice(0,2)));
+  const q='لون '+t[1]+' إيه؟';
+  const m=shell('لونه إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${o.map((c,i)=>`<button data-i="${i}" aria-label="${c[1]}" style="background:${c[0]};border:6px solid #fff;border-radius:50%;box-shadow:0 7px 0 rgba(0,0,0,.16);width:min(20vh,130px);height:min(20vh,130px);padding:0;flex:0 0 auto"></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const c=o[+b.dataset.i];
+    if(c===right){b.style.transform='scale(1.12)';cheer('صح! اللون '+right[1]);NEXT(G.whatcolor,2800);}
+    else{sfx.no();say('ده '+c[1]+'. بص على '+t[1]+' تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
