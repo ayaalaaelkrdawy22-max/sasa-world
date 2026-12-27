@@ -800,5 +800,18 @@ G.cups=function(){
     if(i===ball){busy=true;lift(i,true);cheer('برافو! لقيت الكورة');NEXT(G.cups,2600);}
     else{sfx.no();lift(i,true);setTimeout(()=>lift(i,false),700);say('مش هنا، جرّب تاني');}});
 };
+/* ---------- which number is bigger? ---------- */
+G.bignum=function(){
+  setView('game');
+  const [a,b]=PICK('bignum',[[1,2],[2,4],[3,5],[1,4],[2,5],[3,4],[4,6],[2,3],[5,7],[1,3],[6,8],[3,6]]);
+  const o=shuffle([a,b]);const big=Math.max(a,b);
+  const dots=n=>`<span style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:160px;margin:4px auto 0">${Array.from({length:n},()=>'<span style="font-size:min(4.5vh,28px);line-height:1">🔵</span>').join('')}</span>`;
+  const q='أنهي رقم أكبر؟';
+  const m=shell('أنهي أكبر؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:20px 12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff,#ffe1f0);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:8px 30px 14px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font:400 min(20vh,130px)/1.15 L;color:#E8458B">${AR[v]}</span>${dots(v)}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{const v=+x.dataset.v;
+    if(v===big){x.style.transform='scale(1.1)';cheer('صح! '+NUMW[big]+' أكبر من '+NUMW[a+b-big]);NEXT(G.bignum,2800);}
+    else{sfx.no();say(NUMW[v]+' أصغر. عِدّ النقط');x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
