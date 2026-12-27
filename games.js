@@ -782,5 +782,23 @@ G.openclose=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+(t[2]?' مفتوح':' مقفول'));NEXT(G.openclose,2600);}
     else{sfx.no();say('بص تاني كويس');b.style.opacity='.5';}});
 };
+/* ---------- where is the ball? (cups) ---------- */
+G.cups=function(){
+  setView('game');
+  const swaps=PICK('cups',[1,2,2,3]);let ball=R(3);let busy=true;
+  const X=['10%','40%','70%'];let pos=[0,1,2];
+  const m=shell('الكورة فين؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>ركّز! الكورة تحت أنهي كوباية؟</span></div><div id="cz" style="position:relative;height:min(42vh,260px);max-width:720px;margin:10px auto">${[0,1,2].map(i=>`<button data-c="${i}" style="position:absolute;left:${X[i]};top:0;width:20%;height:100%;background:none;box-shadow:none;border:none;padding:0;transition:left .45s,transform .35s;display:flex;flex-direction:column;align-items:center;justify-content:flex-end"><span class="cup" style="font-size:min(20vh,128px);line-height:1;transition:transform .35s;display:block">🥤</span><span class="bl" style="font-size:min(9vh,56px);line-height:1;visibility:hidden">⚽</span></button>`).join('')}</div></div>`);
+  const btn=i=>m.querySelector(`[data-c="${i}"]`);
+  const lift=(i,up)=>{btn(i).querySelector('.cup').style.transform=up?'translateY(-45%)':'';btn(i).querySelector('.bl').style.visibility=(up&&i===ball)?'visible':'hidden';};
+  say('شوف الكورة فين');
+  lift(ball,true);
+  setTimeout(()=>{lift(ball,false);let k=0;
+    const doSwap=()=>{if(!document.contains(m))return;if(k>=swaps){busy=false;say('الكورة فين؟');return;}
+      let a=R(3),b=(a+1+R(2))%3;const pa=pos[a];pos[a]=pos[b];pos[b]=pa;btn(a).style.left=X[pos[a]];btn(b).style.left=X[pos[b]];sfx.flip();k++;setTimeout(doSwap,800);};
+    setTimeout(doSwap,600);},1600);
+  m.querySelectorAll('#cz button').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.c;
+    if(i===ball){busy=true;lift(i,true);cheer('برافو! لقيت الكورة');NEXT(G.cups,2600);}
+    else{sfx.no();lift(i,true);setTimeout(()=>lift(i,false),700);say('مش هنا، جرّب تاني');}});
+};
 window.GAMES=G;
 })();
