@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=61;
+window.APP_VERSION=62;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -140,7 +140,8 @@ const TILES=[
  ['openclose','مفتوح ولا مقفول؟','linear-gradient(135deg,#7ee0a0,#ff9e8f)','📖📕'],
  ['cups','الكورة فين؟','linear-gradient(135deg,#ff8f7a,#7cc8ff)','🥤⚽'],
  ['bignum','أنهي أكبر؟','linear-gradient(135deg,#ff8fb8,#ffd166)','٣>٢'],
- ['whatcolor','لونه إيه؟','linear-gradient(135deg,#ffd166,#7ee0a0)','🍌🎨']
+ ['whatcolor','لونه إيه؟','linear-gradient(135deg,#ffd166,#7ee0a0)','🍌🎨'],
+ ['groupnum','فين الرقم ده؟','linear-gradient(135deg,#7cc8ff,#c28bff)','٣🍎']
 ];
 function home(){
   view='home';

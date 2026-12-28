@@ -826,5 +826,17 @@ G.whatcolor=function(){
     if(c===right){b.style.transform='scale(1.12)';cheer('صح! اللون '+right[1]);NEXT(G.whatcolor,2800);}
     else{sfx.no();say('ده '+c[1]+'. بص على '+t[1]+' تاني');b.style.opacity='.5';}});
 };
+/* ---------- numeral -> pick the group with that many ---------- */
+G.groupnum=function(){
+  setView('game');
+  const n=PICK('groupnum',[1,2,3,4,5,6]);const it=PICK('groupnum_it',['🍎','⭐','🐟','🎈','🐥','🌸','🍓','🚗']);
+  const o=shuffle([n].concat(shuffle([1,2,3,4,5,6].filter(x=>x!==n)).slice(0,2)));
+  const q='فين '+NUMW[n]+'؟ دوس على المجموعة اللي فيها '+NUMW[n];
+  const m=shell('فين الرقم ده؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font:400 min(18vh,116px)/1.1 L;color:#2F7BE0;padding:2px">${AR[n]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map(v=>`<button data-v="${v}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:14px;width:min(34vh,210px);min-height:min(22vh,140px);height:auto;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center">${Array.from({length:v},()=>`<span style="font-size:min(8vh,50px);line-height:1">${it}</span>`).join('')}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(x=>x.onclick=()=>{const v=+x.dataset.v;
+    if(v===n){x.style.transform='scale(1.08)';cheer('صح! دول '+NUMW[n]);NEXT(G.groupnum,2800);}
+    else{sfx.no();say('دول '+NUMW[v]+'. دوّر على '+NUMW[n]);x.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
