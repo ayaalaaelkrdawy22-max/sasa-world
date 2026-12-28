@@ -838,5 +838,18 @@ G.groupnum=function(){
     if(v===n){x.style.transform='scale(1.08)';cheer('صح! دول '+NUMW[n]);NEXT(G.groupnum,2800);}
     else{sfx.no();say('دول '+NUMW[v]+'. دوّر على '+NUMW[n]);x.style.opacity='.5';}});
 };
+/* ---------- full / half / empty glass ---------- */
+G.fullempty=function(){
+  setView('game');
+  const L=[[1,'المليانة'],[0.5,'اللي فيها نُص'],[0,'الفاضية']];
+  const t=PICK('fullempty',L);const o=shuffle(L.slice());
+  const glass=f=>{const top=30,bot=210,lv=bot-(bot-top)*f*0.92;return `<svg viewBox="0 0 160 230" style="width:min(24vh,150px);height:auto;display:block"><clipPath id="gc${f*10}"><path d="M20 20 L140 20 L124 214 L36 214 Z"/></clipPath>${f>0?`<rect x="0" y="${lv}" width="160" height="230" fill="#58b8ff" clip-path="url(#gc${f*10})"/><rect x="0" y="${lv}" width="160" height="8" fill="#9ed8ff" clip-path="url(#gc${f*10})"/>`:''}<path d="M20 20 L140 20 L124 214 L36 214 Z" fill="none" stroke="#5a7a95" stroke-width="7" stroke-linejoin="round"/></svg>`;};
+  const q='فين الكوباية '+t[1]+'؟';
+  const m=shell('مليانة ولا فاضية؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#eaf6ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:16px 22px;height:auto;flex:0 0 auto">${glass(x[0])}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! دي الكوباية '+t[1]);NEXT(G.fullempty,2800);}
+    else{sfx.no();say('دي الكوباية '+x[1]+'. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
