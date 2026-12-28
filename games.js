@@ -851,5 +851,17 @@ G.fullempty=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! دي الكوباية '+t[1]);NEXT(G.fullempty,2800);}
     else{sfx.no();say('دي الكوباية '+x[1]+'. '+q);b.style.opacity='.5';}});
 };
+/* ---------- find the exact same picture ---------- */
+G.twins=function(){
+  setView('game');
+  const SETS=[['🐶','🐕','🦊','🐺'],['🍎','🍅','🍒','🍓'],['🚗','🚕','🚙','🚓'],['🐱','🐈','🐯','🦁'],['🌸','🌺','🌷','🌹'],['⭐','🌟','✨','💫'],['🐻','🐼','🐨','🐹'],['🍋','🍌','🌽','🍐'],['🐟','🐠','🐡','🐬'],['🎈','🔴','🍎','🏀']];
+  const set=PICK('twins',SETS);const t=set[R(set.length)];const o=shuffle(set.slice()).slice(0,3);if(!o.includes(t))o[R(3)]=t;
+  const q='دوّر على الصورة اللي زي دي بالظبط';
+  const m=shell('لاقي التوأم',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div style="text-align:center"><span style="display:inline-block;font-size:min(18vh,116px);line-height:1.1;background:#fff7d6;border:5px dashed #FFC928;border-radius:26px;padding:6px 18px">${t}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:14px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:12px 24px;min-width:150px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(18vh,116px);line-height:1.1">${x}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('برافو! لقيت التوأم');NEXT(G.twins,2600);}
+    else{sfx.no();say('قريبة، بس مش زيها بالظبط. بص كويس');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
