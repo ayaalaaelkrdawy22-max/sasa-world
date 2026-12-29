@@ -888,5 +888,19 @@ G.light=function(){
     if(x===t){b.style.transform='scale(1.08)';b.style.boxShadow='0 0 40px 14px #ffe66d';cheer('صح! '+t[1]+' بتنوّر');NEXT(G.light,2800);}
     else{sfx.no();say(x[1]+' ما بينوّرش');b.style.opacity='.5';}});
 };
+/* ---------- tap the numbers in order ---------- */
+G.tap123=function(){
+  setView('game');
+  const N=PICK('tap123',[3,4,5,5,6]);let next=1;
+  const nums=shuffle(Array.from({length:N},(_,i)=>i+1));
+  const C=['#E8453C','#2F7BE0','#3DBB6C','#FF8A1F','#9B6BFF','#FF6FA8'];
+  const q='دوس على الأرقام بالترتيب: واحد، اتنين، تلاتة...';
+  const m=shell('رتّب الأرقام',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;padding:20px 12px;max-width:760px;margin:auto">${nums.map(v=>`<button data-v="${v}" style="background:${C[v-1]};border:6px solid #fff;border-radius:50%;box-shadow:0 7px 0 rgba(0,0,0,.18);width:min(19vh,120px);height:min(19vh,120px);padding:0;flex:0 0 auto;font:400 min(12vh,76px)/1 L;color:#fff;transition:transform .2s,opacity .3s">${AR[v]}</button>`).join('')}</div></div>`);
+  say('دوس على رقم واحد');
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(b.dataset.done)return;
+    if(v===next){b.dataset.done=1;b.style.transform='scale(.8)';b.style.opacity='.35';sfx.pop();say(NUMW[v]);next++;
+      if(next>N){cheer('برافو! عدّيت لحد '+NUMW[N]);NEXT(G.tap123,2800);}}
+    else{sfx.no();say('دوّر على رقم '+NUMW[next]);}});
+};
 window.GAMES=G;
 })();
