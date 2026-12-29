@@ -863,5 +863,17 @@ G.twins=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('برافو! لقيت التوأم');NEXT(G.twins,2600);}
     else{sfx.no();say('قريبة، بس مش زيها بالظبط. بص كويس');b.style.opacity='.5';}});
 };
+/* ---------- safe to touch or dangerous? ---------- */
+G.safeornot=function(){
+  setView('game');
+  const IT=[['🔥','النار',0],['🔌','الفيشة',0],['🔪','السكينة',0],['💊','الدوا',0],['✂️','المقص الكبير',0],['🧴','الكلور',0],['🍳','الطاسة السخنة',0],['🧸','الدبدوب',1],['📚','الكتاب',1],['⚽','الكورة',1],['🍎','التفاحة',1],['🧩','البازل',1],['🖍️','الألوان',1],['🎈','البلونة',1]];
+  const t=PICK('safeornot',IT);const q=t[1]+'... ألعب بيه ولا خطر؟';
+  const B=[[1,'✅','ألعب بيه','#dff7e4,#7ee0a0'],[0,'⛔','خطر! ما تمسكش','#ffe6e3,#ff9e8f']];
+  const m=shell('آمن ولا خطر؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:30px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 30px;font-size:28px;min-width:190px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(12vh,76px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' نلعب بيه عادي':'صح! '+t[1]+' خطر، ما نلمسهوش ونقول لماما');NEXT(G.safeornot,3000);}
+    else{sfx.no();say(t[2]?'لأ، ده آمن، نلعب بيه':'لأ! ده خطر، ما نلمسهوش');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
