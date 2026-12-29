@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=65;
+window.APP_VERSION=66;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -144,7 +144,8 @@ const TILES=[
  ['groupnum','فين الرقم ده؟','linear-gradient(135deg,#7cc8ff,#c28bff)','٣🍎'],
  ['fullempty','مليانة ولا فاضية؟','linear-gradient(135deg,#7cc8ff,#dff7e4)','🥛'],
  ['twins','لاقي التوأم','linear-gradient(135deg,#ffd166,#ff8fb8)','🐶🐶'],
- ['safeornot','آمن ولا خطر؟','linear-gradient(135deg,#7ee0a0,#ff9e8f)','✅⛔']
+ ['safeornot','آمن ولا خطر؟','linear-gradient(135deg,#7ee0a0,#ff9e8f)','✅⛔'],
+ ['light','مين بينوّر؟','linear-gradient(135deg,#3b4d9a,#ffd166)','💡🔦']
 ];
 function home(){
   view='home';

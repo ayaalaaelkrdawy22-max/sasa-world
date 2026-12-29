@@ -875,5 +875,18 @@ G.safeornot=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer(t[2]?'صح! '+t[1]+' نلعب بيه عادي':'صح! '+t[1]+' خطر، ما نلمسهوش ونقول لماما');NEXT(G.safeornot,3000);}
     else{sfx.no();say(t[2]?'لأ، ده آمن، نلعب بيه':'لأ! ده خطر، ما نلمسهوش');b.style.opacity='.5';}});
 };
+/* ---------- which one gives light? ---------- */
+G.light=function(){
+  setView('game');
+  const YES=[['💡','اللمبة'],['🔦','الكشاف'],['🕯️','الشمعة'],['☀️','الشمس'],['🌙','القمر'],['⭐','النجمة'],['🚦','إشارة المرور'],['🏮','الفانوس']];
+  const NO=[['🪨','الحجر'],['🧸','الدبدوب'],['🍎','التفاحة'],['📚','الكتاب'],['🥄','المعلقة'],['👟','الجزمة'],['🪑','الكرسي'],['🧦','الشراب']];
+  const t=PICK('light',YES);const o=shuffle([t].concat(shuffle(NO.slice()).slice(0,2)));
+  const q='مين فيهم بينوّر؟';
+  const m=shell('مين بينوّر؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:24px 12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#fff3c4);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.25);padding:14px 26px;font-size:26px;min-width:170px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(20vh,130px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';b.style.boxShadow='0 0 40px 14px #ffe66d';cheer('صح! '+t[1]+' بتنوّر');NEXT(G.light,2800);}
+    else{sfx.no();say(x[1]+' ما بينوّرش');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
