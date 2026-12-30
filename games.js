@@ -927,5 +927,18 @@ G.peek=function(){
     if(x===t){b.style.transform='scale(1.08)';m.querySelector('#pe').style.clipPath='inset(0 0 0 0)';cheer('صح! ده '+t[1]);NEXT(G.peek,2800);}
     else{sfx.no();say('لأ، مش '+x[1]+'. بص كويس');b.style.opacity='.5';}});
 };
+/* ---------- little piano (free play + a short song) ---------- */
+G.piano=function(){
+  setView('game');
+  const K=[['دو',262,'#E8453C'],['ري',294,'#FF8A1F'],['مي',330,'#FFC928'],['فا',349,'#3DBB6C'],['صول',392,'#2F7BE0'],['لا',440,'#9B6BFF'],['سي',494,'#FF6FA8']];
+  const SONG=[0,0,4,4,5,5,4,3,3,2,2,1,1,0];
+  const m=shell('البيانو',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>العب مزيكا! دوس على الألوان</span></div><div class="play" style="direction:ltr;display:flex;gap:10px;justify-content:center;align-items:flex-start;padding:18px 8px">${K.map((k,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff 0%,${k[2]} 70%);border:4px solid #fff;border-radius:0 0 22px 22px;box-shadow:0 7px 0 rgba(0,0,0,.18);width:min(11vw,92px);height:min(34vh,220px);padding:0 0 12px;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center;font-size:24px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35);transition:transform .1s">${k[0]}</button>`).join('')}</div><div style="text-align:center"><button id="song" style="background:linear-gradient(#fff3c4,#ffd166);border-radius:30px;box-shadow:0 6px 0 rgba(0,0,0,.16);padding:10px 30px;font-size:26px;height:auto;color:#14304a">🎵 اسمع أغنية</button></div></div>`);
+  const keys=[...m.querySelectorAll('.play button')];
+  const play=i=>{CORE.tone([[K[i][1],0,.45]],'triangle',.25);const b=keys[i];b.style.transform='translateY(6px) scale(.97)';setTimeout(()=>b.style.transform='',160);};
+  let n=0;
+  keys.forEach(b=>b.onclick=()=>{play(+b.dataset.i);n++;if(n===12){cheer('الله! مزيكا حلوة يا فنان');n=0;}});
+  m.querySelector('#song').onclick=()=>{SONG.forEach((i,k)=>setTimeout(()=>{if(document.contains(m))play(i);},k*380));};
+  say('العب مزيكا! دوس على الألوان');
+};
 window.GAMES=G;
 })();

@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=69;
+window.APP_VERSION=70;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -148,7 +148,8 @@ const TILES=[
  ['light','مين بينوّر؟','linear-gradient(135deg,#3b4d9a,#ffd166)','💡🔦'],
  ['tap123','رتّب الأرقام','linear-gradient(135deg,#ff8f7a,#c28bff)','١٢٣'],
  ['taste','طعمه إيه؟','linear-gradient(135deg,#ff8fb8,#ffd166)','🍋🍰'],
- ['peek','مين بيستخبّى؟','linear-gradient(135deg,#ffd166,#7cc8ff)','🙈🐰']
+ ['peek','مين بيستخبّى؟','linear-gradient(135deg,#ffd166,#7cc8ff)','🙈🐰'],
+ ['piano','البيانو','linear-gradient(135deg,#c28bff,#ff8fb8)','🎹🎵']
 ];
 function home(){
   view='home';
@@ -264,7 +265,7 @@ function question(q,root){
   }
 }
 /* ---- exports ---- */
-window.CORE={reader,$,IMG,ICON,store,sfx,snd,say,hush,cheer,confetti,addStar,shell,home,setView:v=>view=v,setLeave:f=>onLeave=f};
+window.CORE={reader,$,IMG,ICON,store,sfx,snd,tone,say,hush,cheer,confetti,addStar,shell,home,setView:v=>view=v,setLeave:f=>onLeave=f};
 window.boot=function(){
   document.addEventListener('contextmenu',e=>e.preventDefault());
   try{speechSynthesis.getVoices();}catch(e){}
