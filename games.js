@@ -902,5 +902,17 @@ G.tap123=function(){
       if(next>N){cheer('برافو! عدّيت لحد '+NUMW[N]);NEXT(G.tap123,2800);}}
     else{sfx.no();say('دوّر على رقم '+NUMW[next]);}});
 };
+/* ---------- sweet, salty or sour? ---------- */
+G.taste=function(){
+  setView('game');
+  const IT=[['🍰','التورتة',0],['🍫','الشوكولاتة',0],['🍯','العسل',0],['🍬','البونبون',0],['🍦','الآيس كريم',0],['🍉','البطيخ',0],['🍋','اللمونة',2],['🍏','التفاحة الخضرا',2],['🧂','الملح',1],['🥨','البريتزل',1],['🍟','البطاطس المقلية',1],['🧀','الجبنة',1]];
+  const t=PICK('taste',IT);const q='طعم '+t[1]+' إيه؟';
+  const B=[[0,'😋','حلو','#ffe1f0,#ff8fb8'],[1,'🧂','مالح','#e6f1ff,#9fc6ff'],[2,'😖','حامض','#fff6c4,#ffd166']];
+  const m=shell('طعمه إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_b')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 26px;font-size:28px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(11vh,70px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' طعمها '+B[t[2]][2]);NEXT(G.taste,2800);}
+    else{sfx.no();say('دوق تاني بخيالك... '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
