@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=68;
+window.APP_VERSION=69;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -147,7 +147,8 @@ const TILES=[
  ['safeornot','آمن ولا خطر؟','linear-gradient(135deg,#7ee0a0,#ff9e8f)','✅⛔'],
  ['light','مين بينوّر؟','linear-gradient(135deg,#3b4d9a,#ffd166)','💡🔦'],
  ['tap123','رتّب الأرقام','linear-gradient(135deg,#ff8f7a,#c28bff)','١٢٣'],
- ['taste','طعمه إيه؟','linear-gradient(135deg,#ff8fb8,#ffd166)','🍋🍰']
+ ['taste','طعمه إيه؟','linear-gradient(135deg,#ff8fb8,#ffd166)','🍋🍰'],
+ ['peek','مين بيستخبّى؟','linear-gradient(135deg,#ffd166,#7cc8ff)','🙈🐰']
 ];
 function home(){
   view='home';

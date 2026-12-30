@@ -914,5 +914,18 @@ G.taste=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' طعمها '+B[t[2]][2]);NEXT(G.taste,2800);}
     else{sfx.no();say('دوق تاني بخيالك... '+q);b.style.opacity='.5';}});
 };
+/* ---------- who is peeking? (half picture) ---------- */
+G.peek=function(){
+  setView('game');
+  const AN=[['🐶','الكلب'],['🐱','القطة'],['🐰','الأرنب'],['🐻','الدب'],['🦁','الأسد'],['🐸','الضفدعة'],['🐵','القرد'],['🐷','الخنزير الصغير'],['🐮','البقرة'],['🐔','الفرخة'],['🐧','البطريق'],['🐘','الفيل'],['🦒','الزرافة'],['🐟','السمكة']].filter(x=>x[0]!=='🐷');
+  const t=PICK('peek',AN);const o=shuffle([t].concat(shuffle(AN.filter(x=>x!==t)).slice(0,2)));
+  const side=R(2)?'inset(0 50% 0 0)':'inset(0 0 0 50%)';
+  const q='مين بيستخبّى ورا الحيطة؟';
+  const m=shell('مين بيستخبّى؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="display:flex;justify-content:center;padding:6px"><div id="pk" style="position:relative;width:min(26vh,170px);height:min(26vh,170px);border-radius:24px;background:#fff7d6;overflow:hidden;box-shadow:inset 0 0 0 5px #FFC928"><span id="pe" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(21vh,136px);line-height:1;clip-path:${side};transition:clip-path .5s">${t[0]}</span></div></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 22px;font-size:24px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(13vh,84px);line-height:1.1">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';m.querySelector('#pe').style.clipPath='inset(0 0 0 0)';cheer('صح! ده '+t[1]);NEXT(G.peek,2800);}
+    else{sfx.no();say('لأ، مش '+x[1]+'. بص كويس');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
