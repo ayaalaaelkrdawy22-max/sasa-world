@@ -973,5 +973,20 @@ G.bunny=function(){
     bx=nx;by=ny;sfx.tap();say(NM[d]);draw();
     if(bx===cx&&by===cy){done=true;cheer('برافو! الأرنب لقى الجزرة');NEXT(G.bunny,2800);}});
 };
+/* ---------- what's silly in the picture? ---------- */
+G.silly=function(){
+  setView('game');
+  const BG={sky:'linear-gradient(#8fd3ff,#d8f1ff)',sea:'linear-gradient(#5bb8f0,#1f78c2)',grass:'linear-gradient(#bfe8a6,#6fbf55)'};
+  const RIGHT={sky:['🐦','☁️','✈️','🦋','🎈'],sea:['🐟','🐙','🐬','🦀','⛵'],grass:['🐄','🐑','🌻','🐰','🌳']};
+  const WRONG=[['🐟','sky','السمكة في السما'],['🐄','sky','البقرة بتطير في السما'],['🚗','sea','العربية في البحر'],['🐘','sea','الفيل في البحر'],['🐬','grass','الدولفين في الجنينة'],['⛵','grass','المركب على الحشيش'],['🐙','grass','الأخطبوط في الجنينة'],['🏠','sky','البيت في السما']];
+  const w=PICK('silly',WRONG);const places=shuffle(['sky','sea','grass']);
+  const cards=places.map(p=>p===w[1]?[p,w[0],1]:[p,RIGHT[p][R(5)],0]);
+  const q='فين الحاجة الغلط؟';
+  const m=shell('إيه الغلط؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_a')}" alt=""><span>${q} 🤪</span></div><div class="play" style="display:flex;gap:20px;justify-content:center;align-items:flex-start;padding:20px 12px">${cards.map((c,i)=>`<button data-i="${i}" style="background:${BG[c[0]]};border:6px solid #fff;border-radius:28px;box-shadow:0 7px 0 rgba(0,0,0,.16);width:min(30vh,190px);height:min(30vh,190px);padding:0;flex:0 0 auto;font-size:min(16vh,100px);line-height:1">${c[1]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.i];
+    if(c[2]){b.style.transform='scale(1.08) rotate(-4deg)';cheer('هههه صح! '+w[2]+'؟ ده غلط!');NEXT(G.silly,3000);}
+    else{sfx.no();say('لأ، ده في مكانه الصح');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
