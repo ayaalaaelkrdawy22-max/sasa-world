@@ -940,5 +940,21 @@ G.piano=function(){
   m.querySelector('#song').onclick=()=>{SONG.forEach((i,k)=>setTimeout(()=>{if(document.contains(m))play(i);},k*380));};
   say('العب مزيكا! دوس على الألوان');
 };
+/* ---------- catch the falling fruit ---------- */
+G.catchfruit=function(){
+  setView('game');
+  const F=['🍎','🍌','🍓','🍊','🍇','🍐','🍉','🍒'];const GOAL=5;let got=0,done=false;
+  const m=shell('لقّط الفاكهة',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>لقّط ${NUMW[GOAL]} فاكهات قبل ما يقعوا!</span></div><div id="sky" style="position:relative;height:min(50vh,320px);max-width:980px;margin:6px auto;border-radius:24px;background:linear-gradient(#bfe6ff,#eaf8ff);overflow:hidden"><div id="bk" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:min(13vh,84px);line-height:1;background:rgba(255,255,255,.7);border-radius:24px;padding:2px 14px">🧺 <b id="ct" style="font:400 min(10vh,64px)/1 L;color:#2F7BE0">٠</b></div></div></div>`);
+  const sky=m.querySelector('#sky'),ct=m.querySelector('#ct');
+  say('لقّط '+NUMW[GOAL]+' فاكهات');
+  const spawn=()=>{if(done||!document.contains(m))return;
+    const b=document.createElement('button');b.textContent=F[R(F.length)];
+    b.style.cssText=`position:absolute;top:-90px;left:${8+R(78)}%;font-size:min(13vh,84px);line-height:1;background:none;border:none;box-shadow:none;padding:6px;height:auto;transition:top 4.2s linear`;
+    sky.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.top='calc(100% + 10px)';}));
+    b.onclick=()=>{if(done||b.dataset.c)return;b.dataset.c=1;got++;ct.textContent=AR[got];sfx.pop();say(NUMW[got]);b.style.transition='transform .3s,opacity .3s';b.style.transform='scale(1.4)';b.style.opacity='0';setTimeout(()=>b.remove(),300);
+      if(got>=GOAL){done=true;cheer('برافو! لقّطت '+NUMW[GOAL]+' فاكهات');NEXT(G.catchfruit,3000);}};
+    setTimeout(()=>b.remove(),4400);setTimeout(spawn,1100+R(600));};
+  setTimeout(spawn,900);
+};
 window.GAMES=G;
 })();
