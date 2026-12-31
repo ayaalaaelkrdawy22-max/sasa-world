@@ -956,5 +956,22 @@ G.catchfruit=function(){
     setTimeout(()=>b.remove(),4400);setTimeout(spawn,1100+R(600));};
   setTimeout(spawn,900);
 };
+/* ---------- move the bunny to the carrot (arrows) ---------- */
+G.bunny=function(){
+  setView('game');
+  const W=4,H=3;let bx,by,cx,cy;
+  do{bx=R(W);by=R(H);cx=R(W);cy=R(H);}while(Math.abs(bx-cx)+Math.abs(by-cy)<2);
+  const cell=`min(15vh,100px)`;
+  const m=shell('وصّل الأرنب',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>وصّل الأرنب للجزرة بالأسهم!</span></div><div style="display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px;direction:ltr"><div id="bg" style="display:grid;grid-template-columns:repeat(${W},${cell});grid-template-rows:repeat(${H},${cell});gap:6px;background:#bfe8a6;padding:8px;border-radius:22px"></div><div style="display:grid;grid-template-columns:repeat(3,min(13vh,84px));grid-template-rows:repeat(3,min(13vh,84px));gap:6px">${[['',''],['u','⬆️'],['',''],['l','⬅️'],['',''],['r','➡️'],['',''],['d','⬇️'],['','']].map(([d,e])=>d?`<button data-d="${d}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.16);padding:0;font-size:min(8vh,52px);height:auto">${e}</button>`:'<span></span>').join('')}</div></div></div>`);
+  const grid=m.querySelector('#bg');let done=false;
+  const draw=()=>{grid.innerHTML='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=document.createElement('div');d.style.cssText='background:#d9f2c7;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:min(10vh,64px);line-height:1';d.textContent=(x===bx&&y===by)?'🐰':(x===cx&&y===cy)?'🥕':'';grid.appendChild(d);}};
+  draw();say('وصّل الأرنب للجزرة');
+  const NM={u:'فوق',d:'تحت',l:'شمال',r:'يمين'};
+  m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(done)return;const d=b.dataset.d;
+    const nx=bx+(d==='r')-(d==='l'),ny=by+(d==='d')-(d==='u');
+    if(nx<0||ny<0||nx>=W||ny>=H){sfx.no();say('مفيش مكان، جرّب سهم تاني');return;}
+    bx=nx;by=ny;sfx.tap();say(NM[d]);draw();
+    if(bx===cx&&by===cy){done=true;cheer('برافو! الأرنب لقى الجزرة');NEXT(G.bunny,2800);}});
+};
 window.GAMES=G;
 })();
