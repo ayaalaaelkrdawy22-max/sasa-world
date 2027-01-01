@@ -1000,5 +1000,17 @@ G.wearwhere=function(){
     if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بنلبسه '+B[t[2]][2]);NEXT(G.wearwhere,2800);}
     else{sfx.no();say('لأ، فكّر تاني. '+q);b.style.opacity='.5';}});
 };
+/* ---------- where was the star? (spatial memory) ---------- */
+G.starspot=function(){
+  setView('game');
+  const N=PICK('starspot',[4,6,6,9]);const cols=N===4?2:3;const k=R(N);let busy=true;
+  const m=shell('فين كانت النجمة؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span id="pq">بص كويس على النجمة!</span></div><div style="display:flex;justify-content:center;padding:10px"><div class="play" style="display:grid;justify-content:center;align-content:start;grid-template-columns:repeat(${cols},min(17vh,110px));gap:12px">${Array.from({length:N},(_,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.16);width:min(17vh,110px);height:min(17vh,110px);padding:0;font-size:min(11vh,70px);line-height:1">${i===k?'⭐':''}</button>`).join('')}</div></div></div>`);
+  say('بص كويس على النجمة');
+  const bs=[...m.querySelectorAll('.play button')];
+  setTimeout(()=>{if(!document.contains(m))return;bs[k].textContent='';bs.forEach(b=>b.style.background='linear-gradient(#ffe9a8,#ffc928)');busy=false;m.querySelector('#pq').textContent='النجمة كانت فين؟';say('النجمة كانت فين؟');},2200);
+  bs.forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.i;
+    if(i===k){busy=true;b.textContent='⭐';b.style.transform='scale(1.1)';cheer('برافو! ذاكرتك قوية');NEXT(G.starspot,2600);}
+    else{sfx.no();b.style.opacity='.45';say('مش هنا، جرّب تاني');}});
+};
 window.GAMES=G;
 })();
