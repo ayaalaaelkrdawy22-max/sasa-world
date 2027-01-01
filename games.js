@@ -1012,5 +1012,19 @@ G.starspot=function(){
     if(i===k){busy=true;b.textContent='⭐';b.style.transform='scale(1.1)';cheer('برافو! ذاكرتك قوية');NEXT(G.starspot,2600);}
     else{sfx.no();b.style.opacity='.45';say('مش هنا، جرّب تاني');}});
 };
+/* ---------- opposites ---------- */
+G.opposite=function(){
+  setView('game');
+  const P=[[['🐘','كبير'],['🐭','صغير']],[['😄','فرحان'],['😢','زعلان']],[['☀️','نهار'],['🌙','ليل']],[['🔥','سخن'],['🧊','ساقع']],[['🚀','سريع'],['🐢','بطيء']],[['🦒','طويل'],['🐧','قصير']],[['🔊','صوت عالي'],['🤫','صوت واطي']],[['🧼','نضيف'],['💩','وسخ']],[['⬆️','فوق'],['⬇️','تحت']],[['🔓','مفتوح'],['🔒','مقفول']]];
+  const pr=PICK('opposite',P);const flip=R(2);const a=pr[flip],t=pr[1-flip];
+  const others=shuffle(P.filter(x=>x!==pr).map(x=>x[R(2)])).slice(0,2);
+  const o=shuffle([t].concat(others));
+  const q='عكس '+a[1]+' إيه؟';
+  const m=shell('العكس',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div style="text-align:center;padding:4px"><span style="display:inline-block;background:#fff7d6;border-radius:26px;padding:6px 26px;font-size:28px;color:#14304a"><span style="display:block;font-size:min(16vh,104px);line-height:1.1">${a[0]}</span>${a[1]}</span></div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#e6f7ff);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 24px;min-width:150px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(15vh,96px);line-height:1.1">${x[0]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! عكس '+a[1]+'... '+t[1]);NEXT(G.opposite,2800);}
+    else{sfx.no();say('ده '+x[1]+'. عكس '+a[1]+' إيه؟');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

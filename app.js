@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=75;
+window.APP_VERSION=76;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -154,7 +154,8 @@ const TILES=[
  ['bunny','وصّل الأرنب','linear-gradient(135deg,#7ee0a0,#7cc8ff)','🐰🥕'],
  ['silly','إيه الغلط؟','linear-gradient(135deg,#7cc8ff,#ff8fb8)','🤪🐟'],
  ['wearwhere','بنلبسها فين؟','linear-gradient(135deg,#ffd166,#c28bff)','🧢🧦'],
- ['starspot','فين كانت النجمة؟','linear-gradient(135deg,#ffd166,#7cc8ff)','⭐❓']
+ ['starspot','فين كانت النجمة؟','linear-gradient(135deg,#ffd166,#7cc8ff)','⭐❓'],
+ ['opposite','العكس','linear-gradient(135deg,#ff9e8f,#7cc8ff)','🐘🐭']
 ];
 function home(){
   view='home';
