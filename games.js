@@ -988,5 +988,17 @@ G.silly=function(){
     if(c[2]){b.style.transform='scale(1.08) rotate(-4deg)';cheer('هههه صح! '+w[2]+'؟ ده غلط!');NEXT(G.silly,3000);}
     else{sfx.no();say('لأ، ده في مكانه الصح');b.style.opacity='.5';}});
 };
+/* ---------- where do we wear it? head / hands / feet ---------- */
+G.wearwhere=function(){
+  setView('game');
+  const IT=[['🧢','الكاب',0],['👒','البرنيطة',0],['🎩','البرنيطة العالية',0],['⛑️','الخوذة',0],['🧤','الجوانتي',1],['💍','الخاتم',1],['⌚','الساعة',1],['🧦','الشراب',2],['👟','الكوتشي',2],['🩴','الشبشب',2],['🥾','البوت',2],['👢','الجزمة الطويلة',2]];
+  const t=PICK('wearwhere',IT);const q='بنلبس '+t[1]+' فين؟';
+  const B=[[0,'🙂','في الراس'],[1,'✋','في الإيد'],[2,'🦶','في الرجل']];
+  const m=shell('بنلبسها فين؟',`<div class="panel"><div class="prompt"><img src="${IMG('didi_a')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(22vh,140px);line-height:1.1;padding:6px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(#fff,#ffe9c4);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 24px;font-size:26px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(12vh,76px);line-height:1.1">${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' بنلبسه '+B[t[2]][2]);NEXT(G.wearwhere,2800);}
+    else{sfx.no();say('لأ، فكّر تاني. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();

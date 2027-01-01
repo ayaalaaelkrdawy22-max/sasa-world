@@ -1,6 +1,6 @@
 /* Core: navigation, sound, voice, stars, home, stories */
 (function(){
-window.APP_VERSION=73;
+window.APP_VERSION=74;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const IMG=k=>`img/${k}.webp`;
@@ -152,7 +152,8 @@ const TILES=[
  ['piano','البيانو','linear-gradient(135deg,#c28bff,#ff8fb8)','🎹🎵'],
  ['catchfruit','لقّط الفاكهة','linear-gradient(135deg,#7ee0a0,#ffd166)','🧺🍎'],
  ['bunny','وصّل الأرنب','linear-gradient(135deg,#7ee0a0,#7cc8ff)','🐰🥕'],
- ['silly','إيه الغلط؟','linear-gradient(135deg,#7cc8ff,#ff8fb8)','🤪🐟']
+ ['silly','إيه الغلط؟','linear-gradient(135deg,#7cc8ff,#ff8fb8)','🤪🐟'],
+ ['wearwhere','بنلبسها فين؟','linear-gradient(135deg,#ffd166,#c28bff)','🧢🧦']
 ];
 function home(){
   view='home';
