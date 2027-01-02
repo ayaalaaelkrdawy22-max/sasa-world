@@ -1026,5 +1026,17 @@ G.opposite=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! عكس '+a[1]+'... '+t[1]);NEXT(G.opposite,2800);}
     else{sfx.no();say('ده '+x[1]+'. عكس '+a[1]+' إيه؟');b.style.opacity='.5';}});
 };
+/* ---------- what does this vehicle do? ---------- */
+G.vehjob=function(){
+  setView('game');
+  const V=[['🚑','عربية الإسعاف','🤕','بتودّي العيان المستشفى'],['🚒','عربية المطافي','🔥','بتطفي النار'],['🚓','عربية البوليس','👮','بتحافظ على أماننا'],['🚌','أتوبيس المدرسة','🎒','بيودّي الولاد المدرسة'],['🚜','الجرار','🌾','بيساعد الفلاح في الغيط'],['🚚','عربية النقل','📦','بتنقل الحاجات'],['🗑️','عربية الزبالة','🧹','بتنضّف الشارع'],['🚂','القطر','🧳','بيودّي الناس السفر']].filter(x=>x[0]!=='🗑️');
+  const t=PICK('vehjob',V);const o=shuffle([t].concat(shuffle(V.filter(x=>x!==t)).slice(0,2)));
+  const q=t[1]+'... بتعمل إيه؟';
+  const m=shell('العربية بتعمل إيه؟',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_b')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(20vh,128px);line-height:1.1;padding:4px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${o.map((x,i)=>`<button data-i="${i}" style="background:linear-gradient(#fff,#ffe9c4);border-radius:30px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 24px;min-width:150px;height:auto;flex:0 0 auto"><span style="display:block;font-size:min(14vh,90px);line-height:1.1">${x[2]}</span></button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+    if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' '+t[3]);NEXT(G.vehjob,3000);}
+    else{sfx.no();say('لأ، فكّر تاني');b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
