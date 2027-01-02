@@ -1038,5 +1038,17 @@ G.vehjob=function(){
     if(x===t){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' '+t[3]);NEXT(G.vehjob,3000);}
     else{sfx.no();say('لأ، فكّر تاني');b.style.opacity='.5';}});
 };
+/* ---------- recycling sort: paper / plastic / food ---------- */
+G.recycle=function(){
+  setView('game');
+  const IT=[['📰','الجرنال',0],['📦','الكرتونة',0],['📄','الورقة',0],['🛍️','الكيس الورق',0],['🧴','الإزازة البلاستيك',1],['🥤','الكوباية البلاستيك',1],['🧃','علبة العصير',1],['🍌','قشر الموز',2],['🍎','بواقي التفاحة',2],['🥚','قشر البيض',2],['🍉','قشر البطيخ',2]];
+  const t=PICK('recycle',IT);const q=t[1]+'... تروح أنهي صندوق؟';
+  const B=[[0,'📄','ورق','#e6f1ff,#7cc8ff'],[1,'🧴','بلاستيك','#fff6c4,#ffd166'],[2,'🍂','بواقي أكل','#dff7e4,#7ee0a0']];
+  const m=shell('فرز الزبالة',`<div class="panel"><div class="prompt"><img src="${IMG('sasa_c')}" alt=""><span>${q}</span></div><div style="text-align:center;font-size:min(20vh,128px);line-height:1.1;padding:4px">${t[0]}</div><div class="play" style="display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:12px">${B.map(b=>`<button data-v="${b[0]}" style="background:linear-gradient(${b[3]});border-radius:22px 22px 34px 34px;box-shadow:0 7px 0 rgba(0,0,0,.16);padding:10px 24px;font-size:26px;min-width:150px;height:auto;flex:0 0 auto;color:#14304a"><span style="display:block;font-size:min(10vh,64px);line-height:1.1">🗑️${b[1]}</span>${b[2]}</button>`).join('')}</div></div>`);
+  say(q);
+  m.querySelectorAll('.play button').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.v===t[2]){b.style.transform='scale(1.08)';cheer('صح! '+t[1]+' في صندوق '+B[t[2]][2]);NEXT(G.recycle,2800);}
+    else{sfx.no();say('لأ، فكّر تاني. '+q);b.style.opacity='.5';}});
+};
 window.GAMES=G;
 })();
